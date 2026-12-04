@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="479" viewBox="0 0 432 479" role="img" aria-labelledby="title desc" lang="zh-CN">
+  <title id="title">CritiqueWheel：错过左转后，模型怎样学会纠错？</title>
+  <desc id="desc">训练时，教师看到模型错走的路线和事后诊断。学生模仿教师的预测，自己规划时只用路况、车况和导航。适度限制教师依赖提示，学生学得最好。WOD-E2E 离线测试的平均路点误差从 2.55 米降到 2.42 米。实车安全效果仍待验证。</desc>
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #19392e; }
+    .label { font-size: 15px; font-weight: 650; }
+    .note { font-size: 15px; }
+    .number { font-family: Georgia, "Times New Roman", serif; font-size: 38px; }
+  </style>
+  <rect width="432" height="479" rx="10" fill="#fbfaf4"/>
+  <g transform="translate(20 0)">
+    <text y="32" font-family="Georgia, serif" font-weight="700" font-size="18">CritiqueWheel</text>
+    <text y="68" font-size="23" font-weight="700">错过左转后，模型怎样学会纠错？</text>
+    <path d="M0 86H392" stroke="#acbdb0"/>
+  </g>
+  <!-- Schematic of the failed and recorded routes in the paper's left-turn case. -->
+  <svg x="20" y="106" width="153" height="181" viewBox="0 0 153 181" aria-hidden="true">
+    <rect width="153" height="181" rx="7" fill="#dbe4d8"/>
+    <path d="M68 0h40v181H68z M0 61h153v40H0z" fill="#f6f5ed"/>
+    <path d="M88 0v49 M88 119v62 M0 81h53 M124 81h29" stroke="#c2cbbf" stroke-width="2" stroke-dasharray="5 6"/>
+    <path d="M95 145C95 117 96 92 97 59" fill="none" stroke="#b94c32" stroke-width="4" stroke-dasharray="6 5"/>
+    <path d="m92 64 5-10 5 10" fill="none" stroke="#b94c32" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M95 145C95 117 94 92 72 89Q59 87 31 87" fill="none" stroke="#1e694e" stroke-width="4.5"/>
+    <path d="m38 80-10 7 10 6" fill="none" stroke="#1e694e" stroke-width="3.5" stroke-linejoin="round"/>
+    <rect x="88" y="139" width="14" height="25" rx="4" fill="#28473e" stroke="#fff" stroke-width="1.5"/>
+    <rect x="90.5" y="144" width="9" height="5" rx="1.5" fill="#c5ddd1"/>
+    <rect x="64" y="13" width="77" height="27" rx="4" fill="#fff9ef"/>
+    <text x="102" y="32" text-anchor="middle" style="fill:#983e2c" class="label">模型直行</text>
+    <rect x="5" y="102" width="73" height="26" rx="4" fill="#eff5eb"/>
+    <text x="41" y="120" text-anchor="middle" style="fill:#17563f" class="label">实际左转</text>
+  </svg>
+  <g transform="translate(189 0)">
+    <text y="125" font-size="19" font-weight="700">训练时，教师先复盘</text>
+    <text y="153" class="note">对照两条路线找出偏差，</text>
+    <text y="175" class="note">教师看纠错提示学着改。</text>
+    <path d="M5 189v25m-4-5 4 5 4-5" fill="none" stroke="#537969" stroke-width="2"/>
+    <text x="16" y="208" class="label">学生模仿教师的预测</text>
+    <text y="246" font-size="19" font-weight="700">使用时，学生独立规划</text>
+    <text y="272" class="note">只用路况、车况和导航。</text>
+  </g>
+  <rect x="20" y="301" width="392" height="40" rx="5" fill="#e2eddf"/>
+  <text x="32" y="327" font-size="16" font-weight="650">教师对提示的依赖适中时，学生学得最好。</text>
+  <text x="20" y="372" class="label">WOD-E2E 离线测试 · 平均路点误差</text>
+  <text x="20" y="416" class="number">2.55</text><text x="93" y="414" class="note">米</text>
+  <path d="M121 403h30m-6-5 6 5-6 5" fill="none" stroke="#81938a" stroke-width="2"/>
+  <text x="165" y="416" class="number">2.42</text><text x="239" y="414" class="note">米</text>
+  <text x="284" y="411" font-size="18" font-weight="700" style="fill:#196547">减少 13 厘米</text>
+  <path d="M20 435h392" stroke="#c8d1c5"/>
+  <text x="20" y="461" class="note">误差衡量预测离记录有多远。实车安全仍待验证。</text>
+</svg>

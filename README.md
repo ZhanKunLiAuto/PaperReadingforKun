@@ -1,6 +1,6 @@
 # Paper Reading for Kun
 
-一个面向长期积累的个人论文阅读库。这里不只保存摘要，而是围绕研究目的、关键机制、证据边界、代码线索和个人判断，把每篇论文整理成可继续修订的独立 HTML 阅读档案。
+个人论文阅读库。新解读用一张图讲清论文的核心发现，再高亮值得回看的原文。
 
 ## 在线访问
 
@@ -10,7 +10,7 @@
 
 ## 最近更新
 
-- **2026-12-05 · CritiqueWheel**　从一次漏掉的左转读懂 CritiqueWheel 如何把事后批评蒸馏给驾驶模型，用图 5 对照教师与学生误差，核对开环和伪闭环实验的证据。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/critique-wheel/) · [源码](papers/critique-wheel/index.html)
+- **2026-12-05 · CritiqueWheel**　教师看纠错提示，学生只看路况、车况和导航。WOD-E2E 离线测试中，预测路线的平均路点误差从 2.55 米降到 2.42 米。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/critique-wheel/) · [源码](papers/critique-wheel/index.html)
 
 - **2026-11-27 · SplatWAM**　跟踪抽屉里的一枚方块，理解 SplatWAM 怎样用 2,048 个三维高斯预测动作后果，核对换视角的 12 倍提速、物体恒存与推移距离的证据。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/splatwam/) · [源码](papers/splatwam/index.html)
 
@@ -56,17 +56,15 @@
 
 ## 项目特点
 
-- **目的优先**：先回答论文试图解决什么，再进入方法细节。
-- **机制可视化与交互**：围绕核心机制设计流程步进、阶段切换、方法对比或参数操控，让操作与图形、信息流、数值联动；保留静态解释，示意与论文实测结果明确区分。
-- **证据与推断分开**：明确区分论文原始证据、合理推断与个人评论。
-- **协作阅读**：支持划线、批注和评论；离线时暂存在浏览器，本地 bridge 在线时可写回论文页面。
+- **一图速读**：首页图呈现要解决的问题、做法和主要结果。图下的原文高亮链接到论文对应位置。
+- **按需深入**：读者可以追问具体细节。已有长文中的机制交互、划线与个人评论仍可使用。
 - **静态站点**：不依赖后端服务，可直接托管到 GitHub Pages。
 
 ## 当前收录
 
 | 论文 | 解读主线 | 阅读链接 |
 | --- | --- | --- |
-| [Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving](papers/critique-wheel/) | 从一次漏掉的左转读懂 CritiqueWheel 如何把事后批评蒸馏给驾驶模型，用图 5 对照教师与学生误差，核对开环和伪闭环实验的证据。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/critique-wheel/) · [源码](papers/critique-wheel/index.html) |
+| [Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving](papers/critique-wheel/) | 教师看纠错提示，学生只看路况、车况和导航。WOD-E2E 离线测试中，预测路线的平均路点误差从 2.55 米降到 2.42 米。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/critique-wheel/) · [源码](papers/critique-wheel/index.html) |
 | [SplatWAM: Splatting World Action Models for Real-Time 3D Imagination](papers/splatwam/) | 跟踪抽屉里的一枚方块，理解 SplatWAM 怎样用 2,048 个三维高斯预测动作后果，核对换视角的 12 倍提速、物体恒存与推移距离的证据。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/splatwam/) · [源码](papers/splatwam/index.html) |
 | [Lyra 2.0: Explorable Generative 3D Worlds](papers/lyra-2/) | 从转身重看一扇门讲清逐帧几何检索、像素对应与自增强训练，用视频和三维重建的对照检验长程一致性。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/lyra-2/) · [源码](papers/lyra-2/index.html) |
 | [Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving](papers/agentworld/) | 从右侧两辆车理解对象状态的学习与使用，核对置换、开环与仿真闭环实验。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/agentworld/) · [源码](papers/agentworld/index.html) |
@@ -171,11 +169,9 @@ python3 .agents/skills/paper-reading/scripts/bridge.py --site-root .
 
 ## 新增论文解读
 
-1. 按仓库内的 [paper-reading Skill](.agents/skills/paper-reading/SKILL.md) 完成论文阅读，在选择呈现形式前读取[交互图解规范](.agents/skills/paper-reading/references/04-interactive-explainers.md)。
-2. 将页面保存为 `papers/<slug>/index.html`，默认主动实现有助理解的机制交互。存在阶段、信息流、变量作用或方法差异时，通常至少实现一处；确无合适主题或材料不足时，交付中说明具体原因。评论、划线、目录跳转和纯文字折叠不算机制交互。
-3. 复用 `assets/` 中的公共样式与交互脚本，交互可在普通静态站点运行，不依赖本地 bridge 或模型接口。以 [THAW-VLA](papers/thaw-vla/index.html) 及其 [CSS](assets/thaw-vla.css)、[JavaScript](assets/thaw-vla.js) 为已实现参考。
-4. 通过 localhost 实际操作关键状态、参数边界和键盘控件，检查桌面与窄屏、静态回退以及划线／评论兼容性；构建成功不等于交互可用。
-5. 重建目录并校验站点：
+1. 按仓库内的 [paper-reading Skill](.agents/skills/paper-reading/SKILL.md) 写成一图速读，原文高亮附页码、图表或小节链接。
+2. 将页面保存为 `papers/<slug>/index.html`，复用 `assets/` 中的公共样式。检查手机和桌面的图中文字，并核对原文和数字。
+3. 重建目录、校验站点并构建。
 
 ```bash
 python3 scripts/rebuild_catalog.py
@@ -185,7 +181,7 @@ python3 -m unittest discover -s tests -v
 npm run build
 ```
 
-6. 上传前同步更新本 README 的“最近更新”“当前收录”和收录总数，核对新增论文的源码与在线阅读链接，再按 [AGENTS.md](AGENTS.md) 同步 GitHub `origin/main` 与 `.openai/hosting.json` 中的既有 ChatGPT Sites 项目，保持公开访问，并返回两端链接。
+4. 上传前同步更新本 README 的“最近更新”“当前收录”和收录总数，核对新增论文的源码与在线阅读链接，再按 [AGENTS.md](AGENTS.md) 同步 GitHub `origin/main` 与 `.openai/hosting.json` 中的既有 ChatGPT Sites 项目，保持公开访问，并返回两端链接。
 
 ## 目录结构
 

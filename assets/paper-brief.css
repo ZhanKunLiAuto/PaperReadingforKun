@@ -1,0 +1,65 @@
+.paper-brief {
+  max-width: 38rem;
+  margin: auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.brief-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  color: var(--ink-soft);
+  font-size: .93rem;
+}
+
+.paper-brief a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .2em;
+}
+
+.paper-brief figure {
+  margin: 0;
+}
+
+.paper-brief figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+}
+
+.brief-highlights h2 {
+  margin: 1.8rem 0 .5rem;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+}
+
+.brief-highlights article {
+  padding: .85rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.brief-highlights h3, .brief-highlights p {
+  margin: 0 0 .35rem;
+  font-size: 1rem;
+}
+
+.brief-highlights mark {
+  color: var(--ink);
+  background: #f8e5a2;
+  padding-inline: .12em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+.brief-highlights a {
+  color: var(--green);
+  white-space: nowrap;
+  font-size: .94rem;
+}
+
+@media (max-width: 32rem) {
+  .paper-brief { padding-inline: .75rem; }
+}
