@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="citation_title" content="Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving">
+  <meta name="citation_author" content="Milan Ganai">
+  <meta name="citation_author" content="Brett Barkley">
+  <meta name="citation_author" content="Katie Luo">
+  <meta name="citation_author" content="Dragomir Anguelov">
+  <meta name="citation_author" content="Mingxing Tan">
+  <meta name="citation_author" content="Payam Nikdel">
+  <meta name="citation_author" content="Kaylee Burns">
+  <meta name="citation_publication_date" content="2026-12-01">
+  <meta name="citation_public_url" content="https://arxiv.org/abs/2612.02720v1">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.02720v1">
+  <meta name="description" content="从一次漏掉的左转读懂 CritiqueWheel 如何把事后批评蒸馏给驾驶模型，用图 5 对照教师与学生误差，核对开环和伪闭环实验的证据。">
+  <meta name="keywords" content="CritiqueWheel,自动驾驶,视觉语言动作模型,特权信息,自蒸馏,信息瓶颈,WOD-E2E,NAVSIM">
+  <meta name="paper:read_at" content="2026-12-05">
+  <title>CritiqueWheel · 驾驶模型能从自己的错题里学到什么？</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/critique-wheel.css">
+  <script src="../../assets/paper-reading.js" defer></script>
+  <script src="../../assets/critique-wheel.js" defer></script>
+</head>
+<body class="paper-page" data-page-kind="paper" data-page-path="/papers/critique-wheel/" data-bridge-url="http://127.0.0.1:8766">
+<header class="paper-topbar"><a class="paper-topbar__back" href="../../">← 返回论文档案</a><span class="paper-topbar__meta">arXiv v1 · 阅读于 2026-12-05</span></header>
+<div class="paper-doc">
+<nav class="paper-sidebar" aria-label="内容阅读地图"><p class="paper-sidebar__label">阅读地图</p><ol class="paper-map">
+  <li><a href="#thesis">一条该左转的轨迹</a></li>
+  <li><a href="#concepts">谁知道车后来怎么走</a></li>
+  <li><a href="#problem-chain">如何挑出需要批改的样本</a></li>
+  <li><a href="#mechanism">让教师适度依赖提示</a></li>
+  <li><a href="#transfer">教师教会了学生多少</a></li>
+  <li><a href="#evidence">多练、写解释、学教师</a></li>
+  <li><a href="#privilege">哪一种反馈起了作用</a></li>
+  <li><a href="#navsim">四秒规划与四轮重训</a></li>
+  <li><a href="#limits">哪些判断仍待检验</a></li>
+  <li><a href="#sources">原文与图表</a></li>
+</ol></nav>
+<main class="paper-main">
+<section id="thesis" aria-labelledby="paper-title">
+  <h1 class="paper-title" id="paper-title">CritiqueWheel</h1>
+  <p class="paper-subtitle">驾驶模型能从自己的错题里学到什么？</p>
+  <div class="paper-byline"><span>Milan Ganai 等 7 位作者</span><span>Waymo</span><span>2026-12-01 · arXiv v1</span></div>
+  <p><strong>这篇论文最值得记住的结果，是知道正确路线的教师预测得更准，可能教出误差更大的学生。</strong>作者把驾驶模型以前走错的轨迹和一段事后诊断给同尺寸的教师，再让只能看当下路况的学生模仿它。在 WOD-E2E 测试集上，学生的平均路点误差从 2.55 米降到 2.42 米。教师能够依赖事后提示到什么程度，会改变这次教学的成效。证据来自离线记录与短时伪闭环规划，尚不足以判断车辆实际上路后的安全表现。<a href="https://arxiv.org/pdf/2612.02720v1#page=5">表 I</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=6">图 5</a></p>
+  <aside class="cw-guide" aria-labelledby="cw-opening"><h3 id="cw-opening">一条轨迹错过左转，怎样用好这次错误？</h3>
+    <p>夜间路口，导航要求左转，模型却在斑马线上几乎直行，提早停下。训练时可以回看驾驶员后来怎么走。下次开到路口时，模型只能看到当下。你更看好哪一种训练方式？选项可改选，也可以<a href="#concepts">跳到正文</a>。</p>
+    <details name="cw-opening-choice"><summary>A · 让模型再练几遍这个路口的正确轨迹</summary><p>你的预测是，同样的模型与数据只要再多做几轮监督训练，就足以修正先前的偏差。表 I 有一组专门把额外优化预算给了普通训练。比较它和基础模型时，平均路点误差与评分员反馈的方向是否一致？<a href="#evidence">看等优化预算的对照</a></p></details>
+    <details name="cw-opening-choice"><summary>B · 让模型每次先解释哪里容易错，再输出轨迹</summary><p>这预期语言分析在作答当下就有用。表 I 的推理基线确实先生成批评再规划。到推理时，它还没看见驾驶员的实际未来，那么它生成的解释和离线批评能包含相同的信息吗？<a href="#critique-reasoning">看两种批评的输入</a></p></details>
+    <details name="cw-opening-choice"><summary>C · 只让训练时的教师看批评，学生从它的预测中学</summary><p>这预期纠错能够写进学生参数。还需要决定选哪位教师。若按教师自己在难例上的误差选，和按学生在验证集上的误差选，会选中同一位吗？<a href="#transfer">切换图 5 的教师约束</a></p></details>
+  </aside>
+</section>
+<section id="concepts"><h2>同一个路口，三种角色各看到了什么</h2>
+  <figure class="svg-figure cw-case"><img src="left-turn.webp" width="488" height="372" alt="夜间左转案例。红色基础预测在斑马线上近乎直行，蓝色驾驶记录转向左方，绿色学生预测开始沿着弯道向左。"><figcaption class="read-guide"><strong>顺着斑马线看三组轨迹点。</strong>红点是基础模型的预测，蓝点是记录中的驾驶轨迹，绿点是蒸馏后学生的预测。学生开始向左转，右侧停着一辆摩托车。裁自 Ganai 等人图 3(a)，保留原图轨迹叠加。<a href="https://arxiv.org/pdf/2612.02720v1#page=5">原图</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption></figure>
+  <p><strong>驾驶模型</strong>是一种视觉语言动作模型（VLA）。输入 <i>x</i> 包括环视相机图像、自车过去的路点、路线指令、速度和加速度。它要输出未来一串自车路点，每个路点说明到相应时刻车应在哪里。作者把路点写成字符串，模型逐个预测 token。因此同一位置可以比较两个模型对各种后续 token 分配的概率。</p>
+  <p><strong>批评生成器</strong>用的是训练该驾驶模型时所用的基础视觉语言模型（VLM）。作者把失败预测和记录中的未来轨迹投影到图像，让它找出偏差、相关场景线索及应怎样修正。图 3(a) 的批评提到车头朝向、斑马线、眩光与停住的摩托车。图中能核对的是“指令要求左转、预测却直行”。“模型被眩光或摩托车影响”是批评生成器提出的解释，论文没有独立测得这个致错原因。</p>
+  <p><strong>教师与学生</strong>都从同一个已训练的基础驾驶模型独立初始化，骨干和参数量相同。教师在难例上看到 <i>x</i>、基础模型的失败轨迹和刚生成的批评，以真实轨迹为预测目标。学生仅凭 <i>x</i> 学教师的输出分布。训练结束后，部署的模型直接生成路点，车上无需调用批评生成器或教师，也无需先跑一次基础模型得到失败轨迹。<a href="https://arxiv.org/pdf/2612.02720v1#page=3">图 2、式 3–7</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=11">附录 C.2–5</a></p>
+</section>
+<section id="problem-chain"><h2>先回答“当前模型在哪些记录上值得批改”</h2>
+  <p>如果模型错过左转，监督微调（SFT）会提高正确路点序列的概率。但模型在基础训练时已经见过这条示范。再看一遍相同标签，仍然没有直接告诉它，先前的答案究竟是转得太晚、转向不够，还是在路口停得太早。作者新增了与这次预测绑定的诊断，再用实验比较这种信息和单纯增加优化步数的价值。</p>
+  <p>模型先在<strong>训练集</strong>上逐条预测。WOD-E2E 用平均位移误差（ADE），即把各未来时刻预测路点到参考路点的距离求平均。作者以训练集均值 <strong>2.5 米</strong>为界挑出高误差样本，式 4 写作 ADE ≥ γ。偏离一条示范较远也可能对应另一种合理走法，这个筛法不会直接给出事故或违章标签。</p>
+  <p>NAVSIM 的难题另有定义。v1 收集规划综合分 <strong>PDMS ≤ 85</strong> 的训练样本，v2 收集 <strong>EPDMS ≤ 80</strong> 的样本。同一段路是否需要批评，取决于当轮模型和所选指标。其余样本仍参与训练，继续提供普通路点监督。这使模型有机会修正常见错误，同时保留在容易场景上学习基本驾驶行为的信号。<a href="https://arxiv.org/pdf/2612.02720v1#page=3">式 4</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=10">附录 C.1 的三个阈值</a></p>
+</section>
+<section id="mechanism"><h2>怎样让教师的纠正能被学生学走</h2>
+  <p>左转指令在 <i>x</i> 里，所以下次学生也能利用它。驾驶员随后究竟沿哪条弧线转弯，只有训练时的记录和事后批评知道。如果教师完全凭提示才知道每个路点的精确位置，那么它在给定提示时越准确，学生需要从图像里猜出的细节就可能越多。作者给教师同时设置两个目标。</p>
+  <div class="formula-card" aria-label="教师的信息瓶颈损失">
+    <div class="formula-card__label">教师训练 · 式 8</div>
+    <div class="formula-card__equation">L<sub>教师</sub> = L<sub>真实轨迹</sub> + β · E[KL(q ∥ p₀)]</div>
+    <dl class="formula-legend">
+      <div class="formula-legend__row"><dt>q</dt><dd>教师读过失败轨迹和批评之后，对后续路点 token 给出的概率。</dd></div>
+      <div class="formula-legend__row"><dt>p₀</dt><dd>冻结的基础驾驶模型，只凭原始观测和相同的轨迹前缀给出概率。</dd></div>
+      <div class="formula-legend__row"><dt>β</dt><dd>非负权重。β 为零，教师可自由借助提示拟合真实轨迹。β 增大，偏离基础模型的分布会付出更大代价。</dd></div>
+    </dl>
+    <p class="formula-card__intuition">例如，某个后续 token 在基础模型看来几乎不可能，教师却靠批评给它很高的概率，KL 项就会变大。于是教师既有动力纠正基础模型，也有动力保留学生仅凭观测能够复现的预测。</p>
+  </div>
+  <p><strong>这里的“信息瓶颈”约束的是预测分布。</strong>附录 A 把完整轨迹上的期望 KL 拆为两项。第一项是给定驾驶观测以后，教师的预测还依赖多少特权信息，即条件互信息。第二项是平均掉特权信息后，教师仍偏离基础模型多少。后者非负，因此这条正则给第一项设置了上界。它也会压制一些学生原本能学到的改进，约束过强同样有代价。实现时作者沿<strong>真实轨迹前缀</strong>对逐 token 的 KL 求和。论文给出了这一替代损失及其理论动机，未直接测出教师用了多少比特的事后信息。<a href="https://arxiv.org/pdf/2612.02720v1#page=10">附录 A，式 17–21</a></p>
+  <h3>学生究竟模仿什么</h3>
+  <p>教师训练好后固定参数。在难例上，把相同的真实轨迹前缀分别给教师与学生，相当于让两者都从“前几个路点已经走到了这里”开始，逐 token 比较对下一 token 的完整概率分布。教师额外读了批评，学生只读常规观测。作者默认用温度 <i>T</i> 调整后的正向 KL，即 KL(教师 ∥ 学生)。即使教师最偏好的 token 和真实标签相同，其他候选 token 的相对概率仍提供了单个正确标签所没有的监督。易例只计算对真实路点的交叉熵，α 决定难例蒸馏项的相对权重。部署时，前缀来自学生自身已经生成的 token。<a href="https://arxiv.org/pdf/2612.02720v1#page=4">式 9–11</a></p>
+  <h3 id="transfer">用谁的误差来挑教师？</h3>
+  <p>图 5 对同一组 β 分别评估两件事。第一，教师读过批评，在 WOD-E2E 验证集的<strong>难例</strong>上能预测多准。第二，学生从该教师学完，凭常规观测在<strong>整体验证集</strong>上能预测多准。两幅图各自比较不同 β 的趋势，纵轴的绝对值取自不同样本集合。</p>
+  <figure class="svg-figure cw-bottleneck" data-cw-bottleneck aria-label="改变教师正则强度，比较教师与学生的轨迹误差">
+  <div class="cw-controls" role="group" aria-label="选择图 5 的教师正则强度" data-cw-controls hidden>
+    <button type="button" data-cw-beta="zero" aria-pressed="false" data-cw-comment="β = 0。教师可以自由利用事后批评，难例 ADE 最低（约 3.26 m）。它教出的学生在整体验证集上约为 3.05 m。">β = 0 · 无约束</button>
+    <button type="button" data-cw-beta="ten" aria-pressed="true" data-cw-comment="β = 10。教师在难例上的误差升至约 3.55 m，学生在整体验证集上的误差降至约 2.95 m，在图 5 扫描的各档中最低。">β = 10 · 中等约束</button>
+    <button type="button" data-cw-beta="infinity" aria-pressed="false" data-cw-comment="β = ∞。图 5 用这个端点表示教师受限于原始策略。教师难例 ADE 约 3.99 m，学生整体 ADE 回升到约 3.08 m。">β = ∞ · 原始策略极限</button>
+  </div>
+  <div class="cw-panels">
+    <div class="cw-panel" data-cw-panel="teacher">
+      <span class="cw-panel__label">教师 · 验证集难例 ADE</span>
+      <strong data-cw-reading>≈ 3.55 m</strong>
+      <svg viewBox="0 0 245 144" role="img" aria-label="教师难例轨迹误差随正则增强而升高。β 为 0、10、无穷时依次约为 3.26、3.55、3.99 米。">
+        <path class="cw-grid" d="M41 30H238 M41 70H238 M41 110H238"/>
+        <g text-anchor="end"><text x="34" y="34">4.00</text><text x="34" y="74">3.60</text><text x="34" y="114">3.20</text></g>
+        <g transform="translate(69 104)" data-cw-point="zero"><circle class="cw-ring" r="8"/><circle class="cw-dot" r="3.8"/><text y="-12">3.26</text></g>
+        <g transform="translate(140 75)" data-cw-point="ten" class="is-selected"><circle class="cw-ring" r="8"/><circle class="cw-dot" r="3.8"/><text y="-12">3.55</text></g>
+        <g transform="translate(213 31)" data-cw-point="infinity"><circle class="cw-ring" r="8"/><circle class="cw-dot" r="3.8"/><text y="-12">3.99</text></g>
+        <g text-anchor="middle"><text x="69" y="135">β = 0</text><text x="140" y="135">β = 10</text><text x="213" y="135">β = ∞</text></g>
+      </svg>
+    </div>
+    <div class="cw-panel" data-cw-panel="student">
+      <span class="cw-panel__label">学生 · 整个验证集 ADE</span>
+      <strong data-cw-reading>≈ 2.95 m</strong>
+      <svg viewBox="0 0 245 144" role="img" aria-label="学生整体轨迹误差先降后升。β 为 0、10、无穷时依次约为 3.05、2.95、3.08 米。">
+        <path class="cw-grid" d="M41 30H238 M41 70H238 M41 110H238"/>
+        <g text-anchor="end"><text x="34" y="34">3.08</text><text x="34" y="74">3.01</text><text x="34" y="114">2.94</text></g>
+        <g transform="translate(69 47)" data-cw-point="zero"><circle class="cw-ring" r="8"/><circle class="cw-dot" r="3.8"/><text y="-12">3.05</text></g>
+        <g transform="translate(140 104)" data-cw-point="ten" class="is-selected"><circle class="cw-ring" r="8"/><circle class="cw-dot" r="3.8"/><text y="-12">2.95</text></g>
+        <g transform="translate(213 30)" data-cw-point="infinity"><circle class="cw-ring" r="8"/><circle class="cw-dot" r="3.8"/><text y="-12">3.08</text></g>
+        <g text-anchor="middle"><text x="69" y="135">β = 0</text><text x="140" y="135">β = 10</text><text x="213" y="135">β = ∞</text></g>
+      </svg>
+    </div>
+  </div>
+  <span class="cw-bottleneck__status" data-cw-status aria-live="polite" aria-atomic="true">β = 10。教师在难例上的误差升至约 3.55 m，学生在整体验证集上的误差降至约 2.95 m，在图 5 扫描的各档中最低。</span>
+  <figcaption class="read-guide">WOD-E2E 验证集，按原论文图 5 取三个代表点，数值为读图近似值。ADE 越低越好。切换 β 可突出对应点。两图的样本范围和纵轴刻度不同，请在每幅图内比较三个设置。</figcaption>
+</figure>
+  <p>从 β=0 增到 10，教师的难例误差约从 3.26 升到 3.55 米，学生的整体误差却从约 3.05 降到 2.95 米。约束继续增大，学生的优势又缩小。这个结果足以改变选模型的方法：在这次实验里，只看教师自己有提示时的成绩，会错过学生表现最好的设置。它仍不能告诉我们，究竟是哪一类视觉线索被学生学到了。<a href="https://arxiv.org/pdf/2612.02720v1#page=6">图 5 与表 III</a></p>
+</section>
+<section id="evidence"><h2>多练一轮、先写解释、学教师，各自换来了什么</h2>
+  <p>先看同骨干、同部署输入的 WOD-E2E <strong>测试集</strong>结果。ADE 越低，路点越接近参考。RFS 是评分员反馈分，越高越好。基准为同一关键时刻的多条候选驾驶轨迹收集专家评分，用预测与已评分轨迹的关系评估驾驶选择。这给多种合理走法留出了空间，仍属于开环指标。<a href="https://waymo.com/intl/en-ca/open/data/e2e/">WOD-E2E 数据说明</a></p>
+  <div class="cw-table-wrap"><table class="cw-table"><caption>表 I · WOD-E2E 测试集，同一 Gemma 2B 驾驶骨干</caption>
+    <thead><tr><th scope="col">训练或推理方式</th><th scope="col">ADE ↓（米）</th><th scope="col">RFS ↑</th></tr></thead>
+    <tbody><tr><th scope="row">基础驾驶模型</th><td>2.55</td><td>7.97</td></tr>
+    <tr><th scope="row">继续普通监督微调</th><td>2.64</td><td>7.92</td></tr>
+    <tr><th scope="row">推理时先生成批评</th><td>2.52</td><td>7.97</td></tr>
+    <tr><th scope="row">特权教师蒸馏，β=0</th><td>2.48</td><td>7.99</td></tr>
+    <tr><th scope="row">特权教师蒸馏，加瓶颈</th><td><strong>2.42</strong></td><td><strong>8.11</strong></td></tr></tbody></table></div>
+  <p id="critique-reasoning">相比基础模型，完整方法少了 0.13 米平均误差，约为 5.1%，RFS 增加 0.14 分。继续 SFT 的额外优化预算与教师和学生两段训练之和匹配，在这个基准上两项指标却都退步。“先生成批评”只让 ADE 改善 0.03 米，RFS 持平。这一基线在推理时从当前观测生成解释，既看不到真实未来，也无法核对自己即将输出的轨迹究竟错在哪里。结果支持把<strong>有答案可核对的离线诊断</strong>用作教学材料。它不能用来否定所有推理时的语言分析。<a href="https://arxiv.org/pdf/2612.02720v1#page=5">图 4、表 I</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=11">式 22–23</a></p>
+  <h3 id="privilege">有用的是失败轨迹，还是描述错误的那段话？</h3>
+  <p>表 II 换到 WOD-E2E <strong>验证集</strong>。各特权教师都用 β=10，学生都用同一种蒸馏方法。无特权自蒸馏的教师是冻结的原始模型，只给出它本来的预测分布。FDE 是最后一个路点的位移误差，能显示偏差在终点积累了多少。<a href="https://arxiv.org/pdf/2612.02720v1#page=6">表 II</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=11">附录 C.3、C.5</a></p>
+  <div class="cw-table-wrap"><table class="cw-table"><caption>教师收到的信息如何改变学生的验证成绩</caption><thead><tr><th scope="col">教师的额外输入</th><th scope="col">ADE ↓（米）</th><th scope="col">FDE ↓（米）</th><th scope="col">RFS ↑</th></tr></thead><tbody>
+    <tr><th scope="row">无</th><td>3.08</td><td>7.72</td><td>7.96</td></tr>
+    <tr><th scope="row">失败轨迹</th><td>3.03</td><td>7.61</td><td>7.98</td></tr>
+    <tr><th scope="row">真实未来轨迹的文字描述</th><td>3.05</td><td>7.63</td><td>8.00</td></tr>
+    <tr><th scope="row">失败轨迹与针对本例的批评</th><td><strong>2.95</strong></td><td><strong>7.38</strong></td><td><strong>8.06</strong></td></tr>
+  </tbody></table></div>
+  <p>只描述将来怎么走，已经比无特权蒸馏的 RFS 高。给教师同一条失败轨迹，再补上与它对应的批评，学生的 ADE 又比只给失败轨迹少 0.08 米，终点误差少 0.23 米。这支持“明确指出这次偏差有额外价值”。但一段批评同时多给了文字、真值信息和与当前错误的对应关系。要单独检验对应关系的贡献，可以固定失败轨迹与文本长度，把同类场景之间的批评打乱再蒸馏。论文没有报告这个对照。</p>
+  <h3>换一种蒸馏算法，结论还成立吗？</h3>
+  <p>表 III 在留出的 WOD-E2E 验证集上比较四种组合（表注 N=479）。常规知识蒸馏（KD）沿真实轨迹前缀对齐；在策略自蒸馏（OPSD）沿学生自己采样的前缀对齐，更贴近它实际会走到的位置。在两种前缀下，作者都尝试了教师到学生与学生到教师两种 KL 方向。默认的<strong>真实前缀、正向 KL、有瓶颈</strong>取得表内最佳的 2.95 米 ADE、7.38 米 FDE 和 8.06 RFS。</p>
+  <p>瓶颈的收益随前缀而变。给常规正向 KD 加瓶颈，ADE 从 3.05 降到 2.95 米；给正向 OPSD 加同一瓶颈，ADE 却从 3.01 升到 3.03 米，RFS 持平在 7.99。可复用的经验是在目标学生和训练方式上验证 β。WOD 的 10 也没有直接沿用到 NAVSIM，后者两版实验取 0.1。<a href="https://arxiv.org/pdf/2612.02720v1#page=6">表 III、式 12</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=12">附录 C.6</a></p>
+  <h3 id="navsim">从开环路点到四秒规划，再把错题重做四轮</h3>
+  <p>NAVSIM v1 把模型提交的一段四秒轨迹放进鸟瞰仿真，综合有责碰撞、可行驶区域、进度、碰撞时间裕度、舒适度等因素得到 PDMS。这样能发现“贴近示范却侵入不可行驶区域”一类差别。模型一次提交短时计划，评分沿记录场景展开，对车辆作决定后其他交通参与者如何长期改变行为，只能给出有限证据。两种 2B 骨干均在 navtrain 上训练，分别和自己的基础模型比较。<a href="https://arxiv.org/pdf/2612.02720v1#page=4">§V-A</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=7">表 IV</a></p>
+  <div class="cw-table-wrap"><table class="cw-table"><caption>基础模型、额外训练与特权蒸馏的综合规划分（越高越好）</caption><thead><tr><th scope="col">评测与骨干</th><th scope="col">基础</th><th scope="col">继续 SFT</th><th scope="col">无瓶颈</th><th scope="col">有瓶颈</th></tr></thead><tbody>
+    <tr><th scope="row">v1 PDMS · Qwen3-VL 2B</th><td>86.1</td><td>86.6</td><td>86.8</td><td><strong>87.0</strong></td></tr>
+    <tr><th scope="row">v1 PDMS · Gemma-4 E2B</th><td>84.6</td><td>84.9</td><td>85.8</td><td><strong>86.7</strong></td></tr>
+    <tr><th scope="row">v2 EPDMS · Qwen3-VL 4B</th><td>87.8</td><td>87.9</td><td>88.0</td><td><strong>90.4</strong></td></tr>
+  </tbody></table></div>
+  <p>v1 上普通 SFT 也有提升，有瓶颈蒸馏再比它高 0.4 和 1.8 个百分点。v2 换了更大的 Qwen 骨干，表 V 在 navtest 用修正了人类行为过滤的官方 EPDMS 计算。相对基础模型，综合分高了 2.6 点，可行驶区域合规分从 95.6 升到 98.4；无有责碰撞分保持 98.8，碰撞时间裕度分从 98.1 到 98.0，自车舒适分从 88.2 到 87.8。因此可以说边界内行驶的表现改善，不能把综合增益等额分摊到每个子项。表中旧版 EPDMS* 采用另一套计分实现，两列不宜混排。<a href="https://arxiv.org/pdf/2612.02720v1#page=12">表 V</a></p>
+  <p>学生和原模型使用相同接口，还能成为下一轮的基础模型。图 6 连续做四轮，每次都让<strong>最新学生重新预测训练集</strong>，按它的错误重选样本、重写批评，再分别初始化下一对教师与学生。四轮后，v1 的 Qwen 从 86.10 到 87.24，Gemma 从 84.61 到 87.26，主要提升出现在前期。继续 SFT 对照每轮都获分配教师训练加学生训练的优化预算。作者没有给出含全量预测、筛选、生成批评在内的端到端时长或总成本，故不能由图 6 推算每 GPU 小时的回报。<a href="https://arxiv.org/pdf/2612.02720v1#page=7">图 6</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=12">附录 C.7</a></p>
+</section>
+<section id="limits"><h2>学生纠正了一次左转，我们能相信到哪一步？</h2>
+  <p><strong>可以相信的，是教师的选择会改变学生。</strong>图 5 在同一评测中同时改变正则强度、观测教师和最终学生，直接表明教师准确度与学生准确度的最优点分开。表 II 又说明，有针对性的事后诊断比本文试过的几种替代输入教得更好。这是特权学习、失败筛选与普通知识蒸馏的组合贡献。论文没有训练一个额外上车的大模型，推理接口与骨干规模都保留下来；实际延迟与硬件功耗未作专门测量。</p>
+  <p><strong>还难分清的，是学生学走了什么。</strong>回到斑马线案例，学生学会更认真地执行路线指令、学会在相似路口复现一条常见弧线，都会令轨迹更接近蓝线。图 3 展示了变化，附录图 7 也有训练集案例，但单个实例无法区分这两种机制。一个可检验的后续问题是，保留同一画面、分别改变路线指令时，学生是否比原模型更能随指令作出对应动作？这属于本页提出的检验，作者没有报告此结果。<a href="https://arxiv.org/pdf/2612.02720v1#page=5">图 3</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=11">图 7</a></p>
+  <p><strong>部署判断还取决于怎么出错。</strong>按训练集均值选高 ADE，会优先批改偏离示范明显的轨迹，可能放过平均偏差很小、局部却越界的预测。NAVSIM 的综合分弥补了部分盲点，各子分仍会往不同方向移动。WOD 表 II–III 的小幅差值也缺少跨随机种子的误差范围。现有结果支持在这些基准上选择并蒸馏教师；若要估计真实风险，还需要在能响应自车的环境里测试长时交互、罕见失误和可恢复性。作者也将分布变化与长时行为列为边界。<a href="https://arxiv.org/pdf/2612.02720v1#page=8">§VI</a></p>
+  <p>回到开头的三个选择，增加监督训练在 NAVSIM 有些收益，在 WOD 上却会退步。边解释边规划只在 WOD 带来有限变化。这篇论文更有力地支持了第三种做法，并给它加了一个具体条件：<strong>用拿掉提示后的学生成绩来选教师。</strong></p>
+</section>
+<section id="sources"><h2>原文与图表位置</h2>
+  <p>本页依据所附 13 页 arXiv v1。表格摘列作者报告的值，图 5 的交互使用原曲线的近似读数，左转照片裁自图 3(a)。文中提出的对照尚未由本文实验验证。</p>
+  <ul class="source-list">
+    <li>Milan Ganai、Brett Barkley、Katie Luo、Dragomir Anguelov、Mingxing Tan、Payam Nikdel、Kaylee Burns。<a href="https://arxiv.org/abs/2612.02720v1">论文与版本记录</a> · <a href="https://arxiv.org/pdf/2612.02720v1">原文 PDF</a></li>
+    <li>初始训练、教师约束、学生目标与实际计算。<a href="https://arxiv.org/pdf/2612.02720v1#page=3">图 2、式 2–8</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=4">式 9–11</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=10">附录 A、C</a></li>
+    <li>复核测试集、验证集、伪闭环与重训结果。<a href="https://arxiv.org/pdf/2612.02720v1#page=5">图 3–4、表 I</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=6">图 5、表 II–III</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=7">图 6、表 IV</a> · <a href="https://arxiv.org/pdf/2612.02720v1#page=12">表 V</a></li>
+  </ul>
+</section></main>
+<aside class="paper-rail" aria-label="阅读协作">
+  <section id="paper-mark-panel" class="paper-mark-panel"><h2>划线追问</h2><p data-bridge-status>正在检测本地写回服务…</p><p>选中正文可记录名词讲解、逻辑梳理或作图理解。当前标记 <strong data-mark-count>0</strong> 条。</p></section>
+  <section id="paper-comments" class="paper-comment-panel"><h2>个人评论 <span data-comment-count>0</span></h2><p>连接本地写回服务后可保存到页面。离线评论仅存于当前浏览器。</p><button type="button" class="paper-comment-new">写一条章节评论</button></section>
+</aside></div></body></html>

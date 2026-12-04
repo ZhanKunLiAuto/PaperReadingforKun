@@ -1,6 +1,34 @@
 {
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-05",
   "papers": [
+    {
+      "slug": "critique-wheel",
+      "title": "Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving",
+      "authors": [
+        "Milan Ganai",
+        "Brett Barkley",
+        "Katie Luo",
+        "Dragomir Anguelov",
+        "Mingxing Tan",
+        "Payam Nikdel",
+        "Kaylee Burns"
+      ],
+      "publicationDate": "2026-12-01",
+      "readAt": "2026-12-05",
+      "description": "从一次漏掉的左转读懂 CritiqueWheel 如何把事后批评蒸馏给驾驶模型，用图 5 对照教师与学生误差，核对开环和伪闭环实验的证据。",
+      "tags": [
+        "CritiqueWheel",
+        "自动驾驶",
+        "视觉语言动作模型",
+        "特权信息",
+        "自蒸馏",
+        "信息瓶颈",
+        "WOD-E2E",
+        "NAVSIM"
+      ],
+      "sourceUrl": "https://arxiv.org/abs/2612.02720v1",
+      "href": "papers/critique-wheel/"
+    },
     {
       "slug": "splatwam",
       "title": "SplatWAM: Splatting World Action Models for Real-Time 3D Imagination",
