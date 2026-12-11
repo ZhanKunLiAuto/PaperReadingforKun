@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1240" viewBox="0 0 720 1240" role="img" aria-labelledby="title desc"><title id="title">CausalViT：让视觉编码器先记住时间</title><desc id="desc">固定历史状态加近期局部读取，受控视频均分提升1.11，压缩减少下游LLM输入，但没有驾驶闭环验证。</desc><rect width="720" height="1240" fill="#f7fafc"/>
+<text x="32" y="42" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="18" fill="#517080" font-weight="400">KLING AI  /  2026.12  /  原文 v1</text>
+<text x="32" y="94" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="42" fill="#142c3c" font-weight="700">CausalViT</text>
+<text x="32" y="135" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="32" fill="#142c3c" font-weight="700">让视觉编码器先记住时间</text>
+<text x="32" y="177" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="24" fill="#142c3c" font-weight="400">先融合历史，再挑 token 送给语言模型。</text>
+<rect x="24" y="202" width="672" height="126" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+<text x="44" y="239" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="24" fill="#142c3c" font-weight="700">为什么改？</text>
+<text x="44" y="275" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="23" fill="#142c3c" font-weight="400">逐帧 ViT：帧间不交流，时间推理压给 LLM。</text>
+<text x="44" y="308" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="23" fill="#142c3c" font-weight="400">全局时空注意力：视频越长，计算越难承受。</text>
+<rect x="24" y="346" width="672" height="324" rx="16" fill="#eaf5f2" stroke="#d7e3ea"/>
+<text x="44" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#142c3c" font-weight="700">怎么改？  [ KDA ×3 → MoTA ×1 ] ×6</text>
+<text x="44" y="421" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#087967" font-weight="700">长期记忆 · KDA</text>
+<text x="44" y="456" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">把过去压进固定大小状态；各通道自行学遗忘。</text>
+<text x="44" y="498" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#087967" font-weight="700">近期细节 · MoTA</text>
+<text x="44" y="534" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">当前帧全局互看 + 过去 8 帧的 3×3 邻域。</text>
+<text x="44" y="569" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">每个 query 最多直接读取 72 个历史位置。</text>
+<text x="44" y="612" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">帧内双向、帧间因果；加入时间戳与采样间隔。</text>
+<text x="44" y="647" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">固定分辨率：历史缓存恒定，计算随帧数增长。</text>
+<rect x="24" y="688" width="672" height="178" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
+<text x="44" y="726" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#142c3c" font-weight="700">再减 LLM 输入 · PatchSelector</text>
+<text x="44" y="762" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">根据视觉语义、帧间变化和邻域差异挑选 token。</text>
+<text x="44" y="798" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">不读用户问题，可跨提问复用；视觉编码仍完整执行。</text>
+<text x="44" y="839" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">4B 经稀疏输入蒸馏：保留 40%，均分仅降 0.22。</text>
+<rect x="24" y="884" width="672" height="186" rx="16" fill="#edf1ff" stroke="#d7e3ea"/>
+<text x="44" y="923" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#142c3c" font-weight="700">最有判断价值的证据</text>
+<text x="44" y="960" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">受控消融：视频均分 38.14 → 39.25（+1.11）</text>
+<text x="44" y="996" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">其中 LVBench +2.26；Video-MME −0.50。</text>
+<text x="44" y="1034" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">256K 下 prefill 2.23×：另一个大 LLM 的压缩实验。</text>
+<rect x="24" y="1088" width="672" height="126" rx="16" fill="#fff4e4" stroke="#d7e3ea"/>
+<text x="44" y="1125" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="23" fill="#142c3c" font-weight="700">对 VLA：值得验证时序前移，不能直接承诺收益</text>
+<text x="44" y="1160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">百万 token ≠ 无损记忆；恒定缓存 ≠ 整机恒定显存。</text>
+<text x="44" y="1193" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">论文未验证多相机几何、驾驶闭环或车端端到端时延。</text>
+</svg>

@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "papers": [
+    {
+      "slug": "causalvit",
+      "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",
+      "authors": [
+        "KlingAI Research"
+      ],
+      "publicationDate": "2026-12-08",
+      "readAt": "2026-12-11",
+      "description": "把跨帧记忆前移到视觉编码器：KDA 压缩长期状态，MoTA 读取近期细节，PatchSelector 减少 LLM 输入；区分受控能力增益、单层扩展性与 prefill 加速。",
+      "tags": [
+        "CausalViT",
+        "KDA",
+        "MoTA",
+        "视觉编码器",
+        "视频理解",
+        "PatchSelector",
+        "VLA"
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/2612.11463v1",
+      "href": "papers/causalvit/"
+    },
     {
       "slug": "x-harness",
       "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
