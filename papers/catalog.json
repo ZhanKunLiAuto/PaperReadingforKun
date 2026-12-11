@@ -1,6 +1,38 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-10",
   "papers": [
+    {
+      "slug": "x-harness",
+      "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+      "authors": [
+        "Yuxiang Lai",
+        "Jike Zhong",
+        "Yu-Jhe Li",
+        "Lan Wang",
+        "Chengzhi Liu",
+        "Youbao Tang",
+        "Ming Li",
+        "Xi Xiao",
+        "Xiaofeng Yang",
+        "Liang Zhao",
+        "Zheda Mai",
+        "Ruixi Fan"
+      ],
+      "publicationDate": "2026-11-25",
+      "readAt": "2026-12-10",
+      "description": "冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。",
+      "tags": [
+        "X-Harness",
+        "VLA",
+        "VLM",
+        "具身智能",
+        "Harness",
+        "闭环代码",
+        "失败恢复"
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/2611.34778v1",
+      "href": "papers/x-harness/"
+    },
     {
       "slug": "critique-wheel",
       "title": "Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving",

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1160" viewBox="0 0 720 1160" role="img" aria-labelledby="title desc"><title id="title">X-Harness：把日常闭环写进代码，把 VLM 留给难题</title><desc id="desc">冻结模型，用训练任务试跑和回归筛选改进闭环代码。运行时调用 VLA 或三维工具，失败后才请 VLM 多轮救援。收益主要出现在记忆、推理和分布变化任务。</desc><rect width="720" height="1160" fill="#f7fafc"/>
+<text x="32" y="42" font-family="PingFang SC,Arial,sans-serif" font-size="17" fill="#376681" font-weight="700">TOWARD AGENTIC ROBOTICS · X-HARNESS</text>
+<text x="32" y="85" font-family="PingFang SC,Arial,sans-serif" font-size="34" fill="#142b42" font-weight="700">把日常闭环写进代码</text>
+<text x="32" y="128" font-family="PingFang SC,Arial,sans-serif" font-size="34" fill="#142b42" font-weight="700">把 VLM 留给难题</text>
+<text x="32" y="166" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="400">47 万+次仿真 rollout · 8 个基准 · 267 个任务</text>
+<rect x="24" y="190" width="672" height="158" rx="16" fill="#e0eef8"/>
+<text x="44" y="226" font-family="PingFang SC,Arial,sans-serif" font-size="25" fill="#142b42" font-weight="700">部署前：冻结模型，改进执行程序</text>
+<text x="44" y="263" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="400">视频 / 任务约定 / 检测结果 → VLM 写策略代码</text>
+<text x="44" y="297" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="400">训练场景试跑 → 根据失败修订 → 回归筛选</text>
+<text x="44" y="329" font-family="PingFang SC,Arial,sans-serif" font-size="20" fill="#376681" font-weight="400">多数增益来自前 4 轮，约 8 轮趋于饱和。</text>
+<text x="350" y="377" font-family="PingFang SC,Arial,sans-serif" font-size="30" fill="#142b42" font-weight="400">↓</text>
+<rect x="24" y="393" width="672" height="256" rx="16" fill="#e3f3ed"/>
+<text x="44" y="431" font-family="PingFang SC,Arial,sans-serif" font-size="25" fill="#142b42" font-weight="700">运行时：代码持续读反馈、分支和重试</text>
+<rect x="44" y="451" width="302" height="91" rx="16" fill="#ffffff"/>
+<rect x="362" y="451" width="314" height="91" rx="16" fill="#ffffff"/>
+<text x="59" y="482" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="700">熟练 / 接触丰富的技能</text>
+<text x="59" y="520" font-family="PingFang SC,Arial,sans-serif" font-size="20" fill="#142b42" font-weight="400">语言子目标 → VLA 执行</text>
+<text x="377" y="482" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="700">空间变化 + 可靠深度</text>
+<text x="377" y="520" font-family="PingFang SC,Arial,sans-serif" font-size="20" fill="#142b42" font-weight="400">3D 感知工具 → 动作原语</text>
+<text x="44" y="580" font-family="PingFang SC,Arial,sans-serif" font-size="22" fill="#142b42" font-weight="700">正常执行：无需反复等待 VLM</text>
+<text x="44" y="619" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="400">失败触发：VLM 看结果、逐步救援，再看反馈</text>
+<rect x="24" y="669" width="672" height="251" rx="16" fill="#ffffff"/>
+<text x="44" y="707" font-family="PingFang SC,Arial,sans-serif" font-size="23" fill="#142b42" font-weight="700">同协议复测：单 VLM 写码，Offline 执行</text>
+<text x="44" y="742" font-family="PingFang SC,Arial,sans-serif" font-size="18" fill="#52687c" font-weight="400">测试成功率（%）</text>
+<text x="440" y="742" font-family="PingFang SC,Arial,sans-serif" font-size="18" fill="#52687c" font-weight="400">VLA → 加 Harness</text>
+<text x="44" y="784" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="400">记忆 · RoboMME¹</text>
+<text x="456" y="784" font-family="PingFang SC,Arial,sans-serif" font-size="22" fill="#146e58" font-weight="700">50.0 → 89.7</text>
+<text x="44" y="823" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="400">分布变化 · LIBERO-PRO</text>
+<text x="456" y="823" font-family="PingFang SC,Arial,sans-serif" font-size="22" fill="#146e58" font-weight="700">58.6 → 95.4</text>
+<text x="44" y="862" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="400">推理 · VLABench</text>
+<text x="456" y="862" font-family="PingFang SC,Arial,sans-serif" font-size="22" fill="#146e58" font-weight="700">25.5 → 68.3</text>
+<text x="44" y="901" font-family="PingFang SC,Arial,sans-serif" font-size="21" fill="#142b42" font-weight="400">熟悉任务 · 标准 LIBERO</text>
+<text x="456" y="901" font-family="PingFang SC,Arial,sans-serif" font-size="22" fill="#a25232" font-weight="700">97.2 → 96.1</text>
+<rect x="24" y="940" width="672" height="195" rx="16" fill="#fff0dd"/>
+<text x="44" y="978" font-family="PingFang SC,Arial,sans-serif" font-size="24" fill="#142b42" font-weight="700">结论成立的边界</text>
+<text x="44" y="1014" font-family="PingFang SC,Arial,sans-serif" font-size="20" fill="#142b42" font-weight="400">不改权重 ≠ 无适配：每任务仍需 5–40 个训练回合。</text>
+<text x="44" y="1047" font-family="PingFang SC,Arial,sans-serif" font-size="20" fill="#142b42" font-weight="400">主证据是仿真；真机高准确率主要来自录像回放。</text>
+<text x="44" y="1080" font-family="PingFang SC,Arial,sans-serif" font-size="18" fill="#142b42" font-weight="400">¹ RoboMME：基线用记忆版，Harness 调用子目标版。</text>
+<text x="44" y="1115" font-family="PingFang SC,Arial,sans-serif" font-size="17" fill="#52687c" font-weight="400">依据上传 v1：§3–6、表 2；真机边界见附录 J / 表 37。</text>
+</svg>

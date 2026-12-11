@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="citation_title" content="Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents"><meta name="citation_author" content="Yuxiang Lai">
+<meta name="citation_author" content="Jike Zhong">
+<meta name="citation_author" content="Yu-Jhe Li">
+<meta name="citation_author" content="Lan Wang">
+<meta name="citation_author" content="Chengzhi Liu">
+<meta name="citation_author" content="Youbao Tang">
+<meta name="citation_author" content="Ming Li">
+<meta name="citation_author" content="Xi Xiao">
+<meta name="citation_author" content="Xiaofeng Yang">
+<meta name="citation_author" content="Liang Zhao">
+<meta name="citation_author" content="Zheda Mai">
+<meta name="citation_author" content="Ruixi Fan"><meta name="citation_publication_date" content="2026-11-25"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2611.34778v1"><meta name="description" content="冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。"><meta name="keywords" content="X-Harness,VLA,VLM,具身智能,Harness,闭环代码,失败恢复"><meta name="paper:read_at" content="2026-12-10"><title>X-Harness · 把日常闭环写进代码</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/paper-brief.css"></head><body data-page-kind="paper" data-reading-format="brief"><div class="paper-brief"><nav class="brief-nav"><a href="../../">论文阅读库</a><a href="https://arxiv.org/pdf/2611.34778v1">论文原文 · v1</a></nav><main><h1 class="sr-only">X-Harness · 把日常闭环写进代码，把 VLM 留给难题</h1><figure id="thesis"><a href="overview.svg"><img src="overview.svg" width="720" height="1160" alt="冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。"></a></figure><section class="brief-highlights"><h2>值得回看的四处原文</h2>
+<article><h3>Harness 是可执行的能力路由</h3><p lang="en">“<mark>capability-aware routers</mark>”</p><p>输入上下文、工具、策略代码、部署前修订和调用时机共同决定效果。VLA 擅长的动作直接交给它；缺记忆或推理时补逻辑，几何变化时可调三维工具。强制套同一层级并非论文结论。<a href="https://arxiv.org/pdf/2611.34778v1#page=7">第 7 页 · §5.1 / Takeaway 5</a></p></article>
+<article><h3>智能可以提前变成运行时程序</h3><p lang="en">“<mark>Routine action feedback belongs in closed-loop policy code</mark>”</p><p>Offline 指测试时零 VLM 调用，并不代表开环：程序仍读实时图像和机器人状态、检查目标、分支与重试。RoboMME 的 Flash 对照中，开环 26.8% → 闭环 41.3%。<a href="https://arxiv.org/pdf/2611.34778v1#page=6">第 6 页 · 图 5b / Takeaway 3</a></p></article>
+<article><h3>失败救援有用，未经验证的接管可能有害</h3><p lang="en">“<mark>multi-turn rescue</mark>”</p><p>先让已验证代码运行，触发真实失败后再逐步观察与纠正。RoboCasa365 的三模型候选池方案 65.6% → 77.3%，论文报告较 Full-online 少用 42% tokens。图 9d 的 4–17 倍则对应一次性接管方案，不能混为同一对照。<a href="https://arxiv.org/pdf/2611.34778v1#page=8">第 8 页 · §5.3 / 图 9</a></p></article>
+<article><h3>验证过的程序，不等于开放世界通用能力</h3><p lang="en">“<mark>5–40 training episodes per task</mark>”</p><p>冻结的是模型权重，代码仍在任务训练回合中优化。表 2 下半部部分增益以官方榜单为基线，上半部则用同协议复测；不能把所有 headline 数字视为同一种受控消融。真机表 37 主要统计录像回放，另有动作接口验证和现场舀豆演示，尚非大规模实机成功率评估。<a href="https://arxiv.org/pdf/2611.34778v1#page=9">第 9 页 · §6.1 / 表 2</a> · <a href="https://arxiv.org/pdf/2611.34778v1#page=37">第 37 页 · 表 37</a></p></article>
+<h2>对具身研发的启示（解读）</h2><p>值得把模型能力与系统调用方式拆开评测：固定 VLA，对照直接执行、经回归验证的闭环程序、失败触发的多轮救援，联合记录成功率、回退率、等待时延和推理成本。对弱语言端侧模型，可先探索云端生成并验证场景级执行逻辑；论文未证明这套机器人操作方案能直接用于道路驾驶。</p><p>版本说明：按用户上传的 v1 解读；arXiv 已于 2026-12-07 更新 v2，本页未把 v2 混入数值。<a href="https://arxiv.org/abs/2611.34778">版本记录</a> · <a href="https://github.com/google-research/x-as-policies">作者代码</a></p></section></main></div></body></html>

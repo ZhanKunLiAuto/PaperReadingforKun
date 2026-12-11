@@ -10,6 +10,8 @@
 
 ## 最近更新
 
+- **2026-12-10 · X-Harness**　冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/x-harness/) · [源码](papers/x-harness/index.html)
+
 - **2026-12-05 · CritiqueWheel**　教师看纠错提示，学生只看路况、车况和导航。WOD-E2E 离线测试中，预测路线的平均路点误差从 2.55 米降到 2.42 米。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/critique-wheel/) · [源码](papers/critique-wheel/index.html)
 
 - **2026-11-27 · SplatWAM**　跟踪抽屉里的一枚方块，理解 SplatWAM 怎样用 2,048 个三维高斯预测动作后果，核对换视角的 12 倍提速、物体恒存与推移距离的证据。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/splatwam/) · [源码](papers/splatwam/index.html)
@@ -64,6 +66,7 @@
 
 | 论文 | 解读主线 | 阅读链接 |
 | --- | --- | --- |
+| [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](papers/x-harness/) | 冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/x-harness/) · [源码](papers/x-harness/index.html) |
 | [Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving](papers/critique-wheel/) | 教师看纠错提示，学生只看路况、车况和导航。WOD-E2E 离线测试中，预测路线的平均路点误差从 2.55 米降到 2.42 米。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/critique-wheel/) · [源码](papers/critique-wheel/index.html) |
 | [SplatWAM: Splatting World Action Models for Real-Time 3D Imagination](papers/splatwam/) | 跟踪抽屉里的一枚方块，理解 SplatWAM 怎样用 2,048 个三维高斯预测动作后果，核对换视角的 12 倍提速、物体恒存与推移距离的证据。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/splatwam/) · [源码](papers/splatwam/index.html) |
 | [Lyra 2.0: Explorable Generative 3D Worlds](papers/lyra-2/) | 从转身重看一扇门讲清逐帧几何检索、像素对应与自增强训练，用视频和三维重建的对照检验长程一致性。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/lyra-2/) · [源码](papers/lyra-2/index.html) |
@@ -149,7 +152,7 @@
 | [FoMoVLA: Bridging Visual Foresight and Motion Guidance for Vision-Language-Action Models](papers/fomovla/) | 从终态预见、二维点轨迹与训练时耦合三条线解读 FoMoVLA：未来特征回答去哪里，稀疏轨迹回答怎么去，FCCA 如何把两种辅助监督转成更好的 VLA 动作表征。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/fomovla/) · [源码](papers/fomovla/index.html) |
 | [EgoGenesis: Egocentric World-Action Modeling with Online Anchored Projective Memory and Action-3D RoPE](papers/egogenesis/) | 从场景记忆、动作几何与真实机器人泛化三条线解读 EgoGenesis：OAPM 如何抑制漂移，A3D-RoPE 如何把 3D 动作注入交叉注意力，以及论文证据的有效边界。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/egogenesis/) · [源码](papers/egogenesis/index.html) |
 
-当前共收录 84 篇解读与导读；完整目录由 [`papers/catalog.json`](papers/catalog.json) 自动生成。
+当前共收录 85 篇解读与导读；完整目录由 [`papers/catalog.json`](papers/catalog.json) 自动生成。
 
 ## 本地浏览
 
