@@ -1,33 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1240" viewBox="0 0 720 1240" role="img" aria-labelledby="title desc"><title id="title">CausalViT：让视觉编码器先记住时间</title><desc id="desc">固定历史状态加近期局部读取，受控视频均分提升1.11，压缩减少下游LLM输入，但没有驾驶闭环验证。</desc><rect width="720" height="1240" fill="#f7fafc"/>
-<text x="32" y="42" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="18" fill="#517080" font-weight="400">KLING AI  /  2026.12  /  原文 v1</text>
-<text x="32" y="94" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="42" fill="#142c3c" font-weight="700">CausalViT</text>
-<text x="32" y="135" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="32" fill="#142c3c" font-weight="700">让视觉编码器先记住时间</text>
-<text x="32" y="177" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="24" fill="#142c3c" font-weight="400">先融合历史，再挑 token 送给语言模型。</text>
-<rect x="24" y="202" width="672" height="126" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
-<text x="44" y="239" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="24" fill="#142c3c" font-weight="700">为什么改？</text>
-<text x="44" y="275" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="23" fill="#142c3c" font-weight="400">逐帧 ViT：帧间不交流，时间推理压给 LLM。</text>
-<text x="44" y="308" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="23" fill="#142c3c" font-weight="400">全局时空注意力：视频越长，计算越难承受。</text>
-<rect x="24" y="346" width="672" height="324" rx="16" fill="#eaf5f2" stroke="#d7e3ea"/>
-<text x="44" y="382" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#142c3c" font-weight="700">怎么改？  [ KDA ×3 → MoTA ×1 ] ×6</text>
-<text x="44" y="421" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#087967" font-weight="700">长期记忆 · KDA</text>
-<text x="44" y="456" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">把过去压进固定大小状态；各通道自行学遗忘。</text>
-<text x="44" y="498" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#087967" font-weight="700">近期细节 · MoTA</text>
-<text x="44" y="534" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">当前帧全局互看 + 过去 8 帧的 3×3 邻域。</text>
-<text x="44" y="569" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">每个 query 最多直接读取 72 个历史位置。</text>
-<text x="44" y="612" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">帧内双向、帧间因果；加入时间戳与采样间隔。</text>
-<text x="44" y="647" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">固定分辨率：历史缓存恒定，计算随帧数增长。</text>
-<rect x="24" y="688" width="672" height="178" rx="16" fill="#ffffff" stroke="#d7e3ea"/>
-<text x="44" y="726" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#142c3c" font-weight="700">再减 LLM 输入 · PatchSelector</text>
-<text x="44" y="762" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">根据视觉语义、帧间变化和邻域差异挑选 token。</text>
-<text x="44" y="798" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">不读用户问题，可跨提问复用；视觉编码仍完整执行。</text>
-<text x="44" y="839" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">4B 经稀疏输入蒸馏：保留 40%，均分仅降 0.22。</text>
-<rect x="24" y="884" width="672" height="186" rx="16" fill="#edf1ff" stroke="#d7e3ea"/>
-<text x="44" y="923" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="25" fill="#142c3c" font-weight="700">最有判断价值的证据</text>
-<text x="44" y="960" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">受控消融：视频均分 38.14 → 39.25（+1.11）</text>
-<text x="44" y="996" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="22" fill="#142c3c" font-weight="400">其中 LVBench +2.26；Video-MME −0.50。</text>
-<text x="44" y="1034" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">256K 下 prefill 2.23×：另一个大 LLM 的压缩实验。</text>
-<rect x="24" y="1088" width="672" height="126" rx="16" fill="#fff4e4" stroke="#d7e3ea"/>
-<text x="44" y="1125" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="23" fill="#142c3c" font-weight="700">对 VLA：值得验证时序前移，不能直接承诺收益</text>
-<text x="44" y="1160" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">百万 token ≠ 无损记忆；恒定缓存 ≠ 整机恒定显存。</text>
-<text x="44" y="1193" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="21" fill="#142c3c" font-weight="400">论文未验证多相机几何、驾驶闭环或车端端到端时延。</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1192" viewBox="0 0 480 1192" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">CausalViT 如何读长视频</title>
+  <desc id="desc">把跨帧记忆放进视觉编码器。较早历史由 KDA 压进固定大小状态，MoTA 读取最近八帧的局部邻域，并让当前帧的图像块双向交流。筛选器从融合后的特征中挑选一部分给语言模型。三项独立实验分别测视频理解、四百万 token 单层前向速度，以及语言模型的输入预填充速度。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #172d3a; }
+      .kicker { font-size: 13px; font-weight: 650; letter-spacing: 1.2px; fill: #42645f; }
+      .title { font-size: 36px; font-weight: 720; }
+      .lead { font-size: 19px; font-weight: 550; }
+      .head { font-size: 21px; font-weight: 670; }
+      .label { font-size: 18px; font-weight: 620; }
+      .body { font-size: 17px; }
+      .small { font-size: 15px; fill: #455c65; }
+      .source { font-family: "Helvetica Neue","PingFang SC",sans-serif; font-size: 13px; fill: #54646b; }
+      .num { font-family: "Helvetica Neue","PingFang SC",sans-serif; font-size: 29px; font-weight: 720; }
+      .line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <pattern id="pastGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <path d="M0 10V0H10" fill="none" stroke="#82979d" stroke-width="1"/>
+    </pattern>
+    <pattern id="selectedGrid" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="10" fill="#efbe58"/>
+      <path d="M0 10V0H10" fill="none" stroke="#836635" stroke-width="1.2"/>
+    </pattern>
+    <pattern id="currentGrid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 16V0H16" fill="none" stroke="#598d83" stroke-width="1.2"/>
+    </pattern>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 7 3.5 0 7Z" fill="#2b6f67"/>
+    </marker>
+    <marker id="tiny" markerWidth="4.5" markerHeight="4.5" refX="4" refY="2.25" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+      <path d="M0 0 4.5 2.25 0 4.5Z" fill="#22685c"/>
+    </marker>
+    <g id="pastFrame"><rect width="50" height="40" fill="#f6f8f5" stroke="#79938b"/><rect width="50" height="40" fill="url(#pastGrid)"/><rect x="10" y="10" width="30" height="30" fill="url(#selectedGrid)"/></g>
+    <g id="miniFrame"><rect width="26" height="23" rx="2" fill="#f5f8f5" stroke="#648478" stroke-width="1.3"/><path d="M1 18l7-8 5 4 5-8 7 9" fill="none" stroke="#78998c" stroke-width="1.4"/></g>
+    <g id="tile"><rect width="10" height="10" rx="2" fill="#3a8577"/></g>
+  </defs>
+  <rect width="480" height="1192" fill="#f9f8f2"/>
+  <path d="M22 26h34" stroke="#217164" stroke-width="4"/>
+  <text x="65" y="31" class="kicker">KLINGAI RESEARCH · 2026.12</text>
+  <text x="22" y="83" class="title">CausalViT 如何读长视频</text>
+  <text x="24" y="118" class="lead">先在视觉编码器里融合历史，</text>
+  <text x="24" y="145" class="lead">再挑出一部分图像块交给语言模型。</text>
+
+  <rect x="17" y="169" width="446" height="383" rx="18" fill="#ecf2eb" stroke="#bfcec0"/>
+  <text x="33" y="201" class="head">视觉编码器</text>
+  <text x="443" y="199" text-anchor="end" class="source">§2 · 图 3</text>
+  <text x="34" y="236" class="label">从较早帧一路传递</text>
+  <text x="259" y="236" class="label">最近 8 帧</text>
+  <use href="#miniFrame" x="36" y="262"/><use href="#miniFrame" x="43" y="270"/><use href="#miniFrame" x="50" y="278"/>
+  <path d="M83 283h24" class="line" stroke="#2b6f67" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <rect x="114" y="262" width="75" height="42" rx="9" fill="#d2e6db" stroke="#39796b" stroke-width="1.5"/>
+  <path d="M124 288h5l4-13 5 19 6-17 6 11 6-15 6 20 4-11h12" class="line" stroke="#287465" stroke-width="2"/>
+  <use href="#pastFrame" x="283" y="254"/><use href="#pastFrame" x="296" y="265"/><use href="#pastFrame" x="309" y="276"/>
+  <text x="34" y="341" class="body">KDA 更新固定大小的状态</text>
+  <text x="259" y="341" class="body">MoTA 读每帧 3×3 邻域</text>
+  <path d="M145 353v14q0 11 12 11h37q8 0 8 8v7M335 353v14q0 11-12 11h-37q-8 0-8 8v7" class="line" stroke="#2b6f67" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <path d="M202 387v6" class="line" stroke="#2b6f67" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="192" y="400" width="96" height="64" rx="2" fill="#c9e5d9"/>
+  <rect x="192" y="400" width="96" height="64" fill="url(#currentGrid)" stroke="#497b70"/>
+  <g class="line" stroke="#22685c" stroke-width="1.6" marker-start="url(#tiny)" marker-end="url(#tiny)">
+    <path d="M205 410l35 23"/><path d="M248 432l26-19"/><path d="M207 453l31-15"/><path d="M249 438l24 15"/>
+  </g>
+  <circle cx="244" cy="435" r="4.6" fill="#185e51"/>
+  <text x="240" y="493" text-anchor="middle" class="label">帧内双向交流，跨帧只看过去</text>
+  <text x="240" y="522" text-anchor="middle" class="small">固定分辨率下，历史缓存恒定，计算量随帧数线性增长。</text>
+
+  <path d="M240 553v22" class="line" stroke="#2b6f67" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="17" y="583" width="446" height="107" rx="15" fill="#fff" stroke="#cbd3c9"/>
+  <g transform="translate(34 603)">
+    <use href="#tile"/><use href="#tile" x="14"/><use href="#tile" x="28"/>
+    <use href="#tile" y="14"/><use href="#tile" x="14" y="14"/><use href="#tile" x="28" y="14"/>
+    <use href="#tile" y="28"/><use href="#tile" x="14" y="28"/><use href="#tile" x="28" y="28"/>
+  </g>
+  <path d="M80 623h19" class="line" stroke="#2b6f67" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <text x="108" y="630" class="label">PatchSelector</text>
+  <path d="M239 623h15" class="line" stroke="#2b6f67" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <path d="M299 623h20" class="line" stroke="#2b6f67" stroke-width="1.7" marker-end="url(#arrow)"/>
+  <use href="#tile" x="262" y="617"/><use href="#tile" x="276" y="617"/>
+  <text x="332" y="630" class="label">语言模型</text>
+  <text x="33" y="668" class="small">筛选已融合历史的特征，同一组结果可供多次提问。</text>
+
+  <text x="22" y="744" class="head">三组实验，各自测了什么？</text>
+  <line x1="22" y1="760" x2="458" y2="760" stroke="#9dad9f"/>
+  <text x="24" y="794" class="label">视频理解</text>
+  <text x="454" y="791" text-anchor="end" class="source">第 20 页 · 表 9</text>
+  <text x="23" y="833" class="num" style="fill:#206456">38.14 → 39.25</text>
+  <text x="255" y="830" class="label">均分 +1.11 个百分点</text>
+  <text x="24" y="861" class="small">同一起点、语言模型与训练目标，逐帧编码对比跨帧编码。</text>
+  <line x1="22" y1="886" x2="458" y2="886" stroke="#c4cfc5"/>
+  <text x="24" y="920" class="label">400 万视觉 token 的单层耗时</text>
+  <text x="454" y="917" text-anchor="end" class="source">第 12 页 · 图 5</text>
+  <text x="23" y="959" class="num" style="fill:#206456">1.67 s</text>
+  <text x="110" y="957" class="body">KDA</text>
+  <text x="166" y="957" class="small">对比</text>
+  <text x="213" y="959" class="num">94.6 s</text>
+  <text x="306" y="957" class="body">DSA</text>
+  <text x="24" y="988" class="small">BF16、批量 1，测量一次前向计算。长视频问答另行评测。</text>
+  <line x1="22" y1="1013" x2="458" y2="1013" stroke="#c4cfc5"/>
+  <text x="24" y="1046" class="label">语言模型读入提示的速度</text>
+  <text x="454" y="1043" text-anchor="end" class="source">第 17 页 · §6.3</text>
+  <text x="23" y="1087" class="num" style="fill:#206456">2.23×</text>
+  <text x="116" y="1083" class="label">预填充加速比</text>
+  <text x="24" y="1117" class="small">256K 上下文，大模型只接收 40% 的视觉 token。</text>
+  <line x1="22" y1="1147" x2="458" y2="1147" stroke="#9dad9f"/>
+  <text x="24" y="1175" class="source">CausalViT · arXiv:2612.11463v1</text>
 </svg>

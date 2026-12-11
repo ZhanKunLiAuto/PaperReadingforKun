@@ -10,7 +10,7 @@
 
 ## 最近更新
 
-- **2026-12-11 · CausalViT**　把跨帧记忆前移到视觉编码器：KDA 压缩长期状态，MoTA 读取近期细节，PatchSelector 减少 LLM 输入；区分受控能力增益、单层扩展性与 prefill 加速。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/causalvit/) · [源码](papers/causalvit/index.html)
+- **2026-12-11 · CausalViT**　CausalViT 把较早画面压进固定大小的状态，同时保留最近 8 帧的局部细节。对照实验中，三项视频问答均分提高 1.11 个百分点。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/causalvit/) · [源码](papers/causalvit/index.html)
 
 - **2026-12-10 · X-Harness**　冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/x-harness/) · [源码](papers/x-harness/index.html)
 
@@ -68,7 +68,7 @@
 
 | 论文 | 解读主线 | 阅读链接 |
 | --- | --- | --- |
-| [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](papers/causalvit/) | 把跨帧记忆前移到视觉编码器：KDA 压缩长期状态，MoTA 读取近期细节，PatchSelector 减少 LLM 输入；区分受控能力增益、单层扩展性与 prefill 加速。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/causalvit/) · [源码](papers/causalvit/index.html) |
+| [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](papers/causalvit/) | CausalViT 把较早画面压进固定大小的状态，同时保留最近 8 帧的局部细节。对照实验中，三项视频问答均分提高 1.11 个百分点。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/causalvit/) · [源码](papers/causalvit/index.html) |
 | [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](papers/x-harness/) | 冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/x-harness/) · [源码](papers/x-harness/index.html) |
 | [Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving](papers/critique-wheel/) | 教师看纠错提示，学生只看路况、车况和导航。WOD-E2E 离线测试中，预测路线的平均路点误差从 2.55 米降到 2.42 米。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/critique-wheel/) · [源码](papers/critique-wheel/index.html) |
 | [SplatWAM: Splatting World Action Models for Real-Time 3D Imagination](papers/splatwam/) | 跟踪抽屉里的一枚方块，理解 SplatWAM 怎样用 2,048 个三维高斯预测动作后果，核对换视角的 12 倍提速、物体恒存与推移距离的证据。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/splatwam/) · [源码](papers/splatwam/index.html) |

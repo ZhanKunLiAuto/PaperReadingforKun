@@ -1,1 +1,88 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="citation_title" content="CausalViT: A Native Causal Vision Encoder at Million-Token Scale"><meta name="citation_author" content="KlingAI Research"><meta name="citation_publication_date" content="2026-12-08"><meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.11463v1"><meta name="description" content="把跨帧记忆前移到视觉编码器：KDA 压缩长期状态，MoTA 读取近期细节，PatchSelector 减少 LLM 输入；区分受控能力增益、单层扩展性与 prefill 加速。"><meta name="keywords" content="CausalViT,KDA,MoTA,视觉编码器,视频理解,PatchSelector,VLA"><meta name="paper:read_at" content="2026-12-11"><title>CausalViT · 让视觉编码器先记住时间</title><link rel="stylesheet" href="../../assets/site.css"><link rel="stylesheet" href="../../assets/paper-brief.css"></head><body data-page-kind="paper" data-reading-format="brief"><div class="paper-brief"><nav class="brief-nav"><a href="../../">论文阅读库</a><a href="https://arxiv.org/pdf/2612.11463v1">论文原文 · v1</a></nav><main><h1 class="sr-only">CausalViT · 让视觉编码器先记住时间</h1><figure id="thesis"><a href="overview.svg"><img src="overview.svg" width="720" height="1240" alt="把跨帧记忆前移到视觉编码器：KDA 压缩长期状态，MoTA 读取近期细节，PatchSelector 减少 LLM 输入；区分受控能力增益、单层扩展性与 prefill 加速。"></a></figure><section class="brief-highlights"><h2>值得回看的四处原文</h2><article><h3>先融合时间，再做稀疏选择</h3><p lang="en">“<mark>prior to the vision–language projector</mark>”</p><p>PatchSelector 位于视觉编码之后、投影之前，不减少编码器本身的完整计算。它以 caption likelihood 奖励训练；4B 还需 D2S-OPD，让稀疏输入学生在自己生成的前缀上对齐全输入教师。</p><a href="https://arxiv.org/pdf/2612.11463v1#page=8">PDF 第 8 页 · §4；第 9–11 页图 4 / §4.1–4.4</a></article><article><h3>真正隔离跨帧建模的对照</h3><p lang="en">“<mark>39.25 vs. 38.14</mark>”</p><p>表 9 从同一个 Stage 1 checkpoint 出发，配同一个 LLM 与相同目标训练，视频均分 +1.11。表 3 的 Stage 1→Stage 2 +1.13 同时包含继续预训练，不能视为纯架构增益；不同预训练编码器的对比也未统一其预训练数据。</p><a href="https://arxiv.org/pdf/2612.11463v1#page=20">PDF 第 20 页 · 表 9 / §6.4.2</a></article><article><h3>稀疏输入的收益依赖解码器适配</h3><p lang="en">“<mark>57.63</mark>”</p><p>表 5：4B 在 40% 保留率下，经 D2S-OPD 后为 57.63，对应适配后全输入 57.85，差 0.22；未适配时差 2.01。0.8B 的 25% 保留率平均仅降 0.38，但 Video-MME 单项降 1.86，平均近无损不等于每项无损。</p><a href="https://arxiv.org/pdf/2612.11463v1#page=17">PDF 第 17 页 · 表 5；第 16 页表 4</a></article><article><h3>百万 token 是扩展性证据，不是百万 token 记忆准确率</h3><p lang="en">“<mark>Single-layer KDA vs. DSA scaling</mark>”</p><p>图 5 在 BF16、batch=1 下比较单层：4M tokens 时 1.67 秒 vs 94.6 秒；56.6× 只适用于所测层及 DSA 实现。表 6 的 2.23× 则是 256K 设置保留 40% token 后的大 LLM prefill 加速，两者均非整套 VLA 端到端加速。</p><a href="https://arxiv.org/pdf/2612.11463v1#page=12">PDF 第 12 页 · §5.1 / 图 5；第 17 页表 6</a></article><h2>对马赫 VLA 的判断（解读）</h2><p>最值得测试的是把时序融合前移到视觉编码器，再限制进入后续模型的 token 预算。固定训练数据、算力和输出 token 数，对照逐帧编码、带记忆编码、带记忆加筛选，分别检查遮挡后重现、运动判断、小目标召回、闭环碰撞与实际时延。MoTA 的历史邻域按图像坐标取样，未显式处理自车运动补偿和多相机几何；caption 奖励也未保证保留驾驶安全关键目标。迁移应先验证这些条件。</p><p>训练背景：从 Qwen3.5-0.8B-LM 初始化 24 层骨干；Stage 1 用 200 亿图文对、SigLIP + SuperClass 学图像语义；Stage 2 用 50 亿图像与 100 万小时视频，经回答文本的语言建模损失训练。论文未以这些文本指标替代驾驶行为评测。作者以 KlingAI Research 署名，PDF 封面日期为 2026-12-08，arXiv v1 标注 12 月 7 日；本页按用户附件解读。</p></section></main></div></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="citation_title" content="CausalViT: A Native Causal Vision Encoder at Million-Token Scale">
+  <meta name="citation_author" content="Muxi Diao">
+  <meta name="citation_author" content="Lele Yang">
+  <meta name="citation_author" content="Jiankang Chen">
+  <meta name="citation_author" content="Bin Wen">
+  <meta name="citation_author" content="Jiapeng Chen">
+  <meta name="citation_author" content="Yulong Chen">
+  <meta name="citation_author" content="Haonan Fan">
+  <meta name="citation_author" content="Kaiyu Jiang">
+  <meta name="citation_author" content="Yingxin Li">
+  <meta name="citation_author" content="Changyi Liu">
+  <meta name="citation_author" content="Xinwei Long">
+  <meta name="citation_author" content="Na Nie">
+  <meta name="citation_author" content="Yijie Nie">
+  <meta name="citation_author" content="Jianxiong Wang">
+  <meta name="citation_author" content="Qingliu Wu">
+  <meta name="citation_author" content="Yu Xia">
+  <meta name="citation_author" content="Qi Zhang">
+  <meta name="citation_author" content="Tianke Zhang">
+  <meta name="citation_author" content="Xuanyu Zheng">
+  <meta name="citation_author" content="Lingzhi Zhou">
+  <meta name="citation_author" content="Tingting Gao">
+  <meta name="citation_author" content="Chengru Song">
+  <meta name="citation_publication_date" content="2026-12-07">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.11463v1">
+  <meta name="description" content="CausalViT 把较早画面压进固定大小的状态，同时保留最近 8 帧的局部细节。对照实验中，三项视频问答均分提高 1.11 个百分点。">
+  <meta name="keywords" content="CausalViT,视觉编码器,长视频理解,KDA,MoTA,PatchSelector">
+  <meta name="paper:read_at" content="2026-12-11">
+  <title>CausalViT · 视频越长，视觉编码器怎样记住过去？</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/paper-brief.css">
+</head>
+<body data-page-kind="paper" data-reading-format="brief">
+  <div class="paper-brief">
+    <nav class="brief-nav" aria-label="阅读导航">
+      <a href="../../">论文阅读库</a>
+      <a href="https://arxiv.org/pdf/2612.11463v1">KlingAI Research · 原文 v1</a>
+    </nav>
+    <main>
+      <h1 class="sr-only">CausalViT · 视频越长，视觉编码器怎样记住过去？</h1>
+      <figure id="thesis">
+        <a href="overview.svg">
+          <picture>
+            <source srcset="overview.svg" type="image/svg+xml">
+            <img src="overview.png" width="480" height="1192" alt="CausalViT 用固定状态记住较早画面，让当前图块直接读取最近 8 帧的局部细节，再挑选带历史信息的图块送入语言模型。受控视频问答均分提高 1.11 个百分点；400 万 token 测试衡量单层运行时间；保留 40% 视觉 token 后，另一实验的语言模型预填充加速 2.23 倍。">
+          </picture>
+        </a>
+      </figure>
+      <section class="brief-highlights" aria-labelledby="highlights">
+        <h2 id="highlights">值得回看的四处原文</h2>
+        <article>
+          <h3>“因果”指当前画面可以用到哪些帧？</h3>
+          <p lang="en">“<mark>Bidirectional in-frame · Causal across frames</mark>”</p>
+          <p>当前帧里的图块可以互相看，跨帧只能看过去。例如辨认球往哪边飞，当前球附近的图块可以直接读前几帧同一带的位置。更早的轨迹要靠 KDA 学到的状态传下来。24 层编码器每三层 KDA 接一层 MoTA。</p>
+          <a href="https://arxiv.org/pdf/2612.11463v1#page=1">第 1 页 · 图 1(c)</a> · <a href="https://arxiv.org/pdf/2612.11463v1#page=6">第 6 页 · §2.3</a>
+        </article>
+        <article>
+          <h3>标题里的“百万 token”测了什么？</h3>
+          <p lang="en">“<mark>before merging or selection</mark>”</p>
+          <p>400 万指合并和筛选前的视觉 token 数。研究者用 BF16、批量为 1 测单层前向，其中 DSA 实现在筛选前会对全部键打分。这个实验给出了计算成本；要判断模型能否从同样长的视频里找回某个细节，还需要相应长度的检索或问答测试。</p>
+          <a href="https://arxiv.org/pdf/2612.11463v1#page=12">第 12 页 · §5.1 / 图 5</a>
+        </article>
+        <article>
+          <h3>让编码器看见前帧，哪些题做得更好？</h3>
+          <p lang="en">“<mark>39.25 vs. 38.14</mark>”</p>
+          <p>表 9 的两个编码器从同一图像预训练检查点出发，搭配同一语言模型，用相同目标训练。跨帧编码让 LVBench 提高 2.26 个百分点，Video-MMMU 提高 1.56 个百分点，Video-MME 下降 0.50 个百分点。</p>
+          <a href="https://arxiv.org/pdf/2612.11463v1#page=20">第 20 页 · 表 9，Video 三列与 Avg.</a>
+        </article>
+        <article>
+          <h3>少读六成视觉 token，问答分数还剩多少？</h3>
+          <p>表 5 · Qwen3.5-4B，D2S-OPD 后，三项视频评测均分（%）<br>100% 输入 <mark>57.85</mark>　 /　40% 输入 <mark>57.63</mark></p>
+          <p>筛选器在视觉编码完成后挑图块，可以跨提问复用。让 4B 模型学习全输入教师的回答分布后，少读六成图块的均分差距由 2.01 缩到 0.22 个百分点。256K 下预填充加速 2.23 倍则来自另一个大语言模型的实验。</p>
+          <a href="https://arxiv.org/pdf/2612.11463v1#page=17">第 17 页 · 表 5、表 6 后正文</a>
+        </article>
+      </section>
+      <section class="brief-highlights" aria-labelledby="transfer">
+        <h2 id="transfer">迁移到驾驶 VLA 时</h2>
+        <p>对马赫 VLA，值得单独检验的是遮挡后重现和小目标保留。MoTA 按图像坐标取历史邻域，筛选器用视频描述训练；自车运动、多相机几何和驾驶安全目标会改变哪些图块重要。固定数据、算力和输出预算，对照逐帧编码、跨帧编码、跨帧编码加筛选，再看闭环表现与车端时延。这是迁移设想，论文的实测任务是图像与视频理解。</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
