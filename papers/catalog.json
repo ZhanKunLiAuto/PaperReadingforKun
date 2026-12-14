@@ -1,6 +1,32 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-14",
   "papers": [
+    {
+      "slug": "openrua",
+      "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+      "authors": [
+        "Zhaoyang Chu",
+        "Earl T. Barr",
+        "Claire Le Goues",
+        "Peter O'Hearn",
+        "Mark Harman",
+        "Federica Sarro",
+        "He Ye"
+      ],
+      "publicationDate": "2026-10-01",
+      "readAt": "2026-12-14",
+      "description": "抓空碰倒瓶子后，编程智能体能重测朝向，改写抓取程序。OpenRUA 在 LIBERO-PRO 仿真中成功率为 87.0%，模型思考时仿真暂停。",
+      "tags": [
+        "OpenRUA",
+        "机器人操作",
+        "编程智能体",
+        "ROS 2",
+        "零样本",
+        "视觉运动策略"
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/2610.02459v1",
+      "href": "papers/openrua/"
+    },
     {
       "slug": "causalvit",
       "title": "CausalViT: A Native Causal Vision Encoder at Million-Token Scale",

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="citation_title" content="OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies">
+  <meta name="citation_author" content="Zhaoyang Chu">
+  <meta name="citation_author" content="Earl T. Barr">
+  <meta name="citation_author" content="Claire Le Goues">
+  <meta name="citation_author" content="Peter O'Hearn">
+  <meta name="citation_author" content="Mark Harman">
+  <meta name="citation_author" content="Federica Sarro">
+  <meta name="citation_author" content="He Ye">
+  <meta name="citation_publication_date" content="2026-10-01">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2610.02459v1">
+  <meta name="description" content="抓空碰倒瓶子后，编程智能体能重测朝向，改写抓取程序。OpenRUA 在 LIBERO-PRO 仿真中成功率为 87.0%，模型思考时仿真暂停。">
+  <meta name="keywords" content="OpenRUA,机器人操作,编程智能体,ROS 2,零样本,视觉运动策略">
+  <meta name="paper:read_at" content="2026-12-14">
+  <title>OpenRUA · 没有示范，编程智能体怎样控制机械臂？</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/paper-brief.css">
+</head>
+<body data-page-kind="paper" data-reading-format="brief">
+  <div class="paper-brief">
+    <nav class="brief-nav" aria-label="阅读导航">
+      <a href="../../">论文阅读库</a>
+      <a href="https://arxiv.org/pdf/2610.02459v1">OpenRUA · 原文 v1</a>
+    </nav>
+    <main>
+      <h1 class="sr-only">OpenRUA · 没有示范，编程智能体怎样控制机械臂？</h1>
+      <figure id="thesis">
+        <a href="overview.svg">
+          <picture>
+            <source srcset="overview.svg" type="image/svg+xml">
+            <img src="overview.png" width="456" height="818" alt="OpenRUA 让编程智能体用 ROS 2、文档和基础脚本现场编程。没有机器人示范或跨回合记忆。夹爪碰倒瓶子后，智能体用深度图重建点云，重估朝向，再把瓶子放进篮子。Claude Code 搭配 Opus 5 的仿真成功率为 CaP-Bench 99.0%（700 回合）、LIBERO-PRO 87.0%（800 回合）、RoboCasa365 39.4%（500 回合）。厨房单项任务为 61.1%，多步任务中基准预训练集内外的模板分别为 26.3% 和 28.1%。模型思考时仿真暂停，尚未验证真机实时性。">
+          </picture>
+        </a>
+      </figure>
+      <section class="brief-highlights" aria-labelledby="highlights">
+        <h2 id="highlights">值得回看的四处原文</h2>
+        <article>
+          <h3>没有示范，智能体靠什么量出物体的位置？</h3>
+          <p lang="en">“The camera snapshot tool is executed in <mark>every episode</mark>”</p>
+          <p>作者提供了文档和六个基础脚本，具体流程由智能体决定。它可以把相机画面存成文件，结合深度和相机参数算出物体坐标。在 CaP-Bench 和 LIBERO-PRO 的 1,500 回合中，96.80% 运行了智能体自写的测量程序。</p>
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=30">第 30 页 · 表 10 上方</a> ·
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=7">第 7 页 · 表 2、图 3</a> ·
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=25">第 25 页 · 附录 E.1</a>
+        </article>
+        <article>
+          <h3>谁在根据反馈纠错？</h3>
+          <p>表 3 · Overall 行，Feedback-control programs 列　<mark>50.13%</mark></p>
+          <p>瓶子倒了，由智能体看新画面、改抓法。拉抽屉时，运行中的程序自己检查指距和位移，夹空或卡住就停。表中只统计后一类反馈，同一批 1,500 回合中有 752 回合用到了它，含失败回合。</p>
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=8">第 8 页 · 表 3</a> ·
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=9">第 9 页 · 图 6、7</a> ·
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=29">第 29 页 · 附录 E.5</a>
+        </article>
+        <article>
+          <h3>一次任务要让模型回答多少轮？</h3>
+          <p lang="en">“<mark>50%, 66%, and 70%</mark>”</p>
+          <p>在 LIBERO-PRO 的 LIBERO-10 子集上，Opus 5 每回合回复轮数的中位数为 103。作者回看同一批 200 个回合，统计了在 100、150、200 轮内达标的比例。每轮算一次模型回复，期间可以反复试错。</p>
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=35">第 35 页 · 表 11、附录 F</a> ·
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=11">第 11 页 · §5 时延限制</a>
+        </article>
+        <article>
+          <h3>成功率能说明什么？</h3>
+          <p lang="en">“<mark>at any step</mark> before termination”</p>
+          <p>独立评测器在任一步看到任务达标就记成功，之后物体移位也保留得分。基线来自其他论文或榜单，模型和预算各异，无法单独算出 ROS 2 接口带来的增益。</p>
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=22">第 22 页 · 附录 C.3、C.4.1</a> ·
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=6">第 6 页 · 表 1</a> ·
+          <a href="https://arxiv.org/pdf/2610.02459v1#page=10">第 10 页 · 表 4</a>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

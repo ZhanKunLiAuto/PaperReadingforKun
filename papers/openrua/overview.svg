@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="456" height="818" viewBox="0 0 456 818" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">OpenRUA 让编程智能体现场写抓取策略</title>
+  <desc id="desc">在没有机器人示范或跨回合记忆的仿真中，智能体通过 ROS 2 读取传感器、写程序控制机械臂。它抓空后重测倒下的瓶子，改变抓法，将瓶子立在篮中。CaP-Bench、LIBERO-PRO 和 RoboCasa365 的成功率分别为 99.0%、87.0% 和 39.4%。模型思考时仿真暂停，真机实时性尚未验证。</desc>
+  <defs>
+    <style>
+      text { font-family: "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill:#142f31 }
+      .latin { font-family: Arial, Helvetica, sans-serif; font-weight:700 }
+      .head { font-weight:700; font-size:22px }
+      .copy { font-size:17px }
+      .small { font-size:15px; fill:#415d5b }
+      .label { fill:#fcfffc; font-weight:600; font-size:17px }
+      .light { fill:#c0dfd9; font-size:16px }
+      .rate { font-family:Arial, Helvetica, sans-serif; font-size:25px; font-weight:700; text-anchor:end }
+      .teal { fill:#00695e }
+    </style>
+    <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M16 0H0V16" fill="none" stroke="#92c9bd" stroke-opacity=".15" stroke-width="1"/>
+    </pattern>
+    <pattern id="points" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.25" fill="#aef6da"/>
+    </pattern>
+    <path id="shape" d="M-8-36H8V-25C8-18 16-16 16-4V30Q16 35 11 35H-11Q-16 35-16 30V-4C-16-16-8-18-8-25Z"/>
+    <g id="bottle" stroke-linejoin="round">
+      <use xlink:href="#shape" fill="#f75b41" stroke="#fda37d" stroke-width="1.5"/>
+      <path d="M7-25Q15-12 15-4V30Q15 34 9 34H3Q9 32 9 29V-6L6-24" fill="#c63a2b"/>
+      <path d="M-10 24V-6Q-10-11-6-16" stroke="#ffb085" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <rect x="-10" y="-41" width="20" height="10" rx="2" fill="#fff6d3"/>
+      <path d="M-15 0Q0 5 15 0V21Q0 26-15 21Z" fill="#fff5db"/>
+      <path d="M-4 9Q-9 9-8 14Q-7 19 0 19Q7 19 8 14Q9 9 4 9Z" fill="#e24430"/>
+      <path d="M-5 7L0 9L4 6L3 10L6 12L0 11L-5 13L-3 10Z" fill="#147a61"/>
+    </g>
+    <g id="grip">
+      <path d="M-11 0H11V16H-11Z" fill="#86aaa8"/>
+      <path d="M-24 13H24L29 20V34H-29V20Z" fill="#e8f2ee"/>
+      <path d="M-29 26H29V34H-29Z" fill="#a5c5c6"/>
+      <rect x="-16" y="31" width="32" height="8" rx="2" fill="#64868a"/>
+      <path d="M-23 34H-14V41L-2 51V69H-10V55L-23 44ZM23 34H14V41L2 51V69H10V55L23 44Z" fill="#ecf5f3"/>
+      <rect x="-10" y="18" width="20" height="5" rx="2" fill="#31545a"/>
+    </g>
+    <g id="arrow" stroke="#98dbca" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-10 0H10M4-6L10 0L4 6"/>
+    </g>
+  </defs>
+  <rect width="456" height="818" fill="#fffefa"/>
+  <text x="22" y="36" class="latin teal" font-size="24">OpenRUA</text>
+  <text x="434" y="35" text-anchor="end" class="small">零样本机器人操作　/　仿真</text>
+  <text x="21" y="77" font-weight="700" font-size="29">编程智能体能现场写出抓取策略</text>
+  <g class="copy">
+    <text x="22" y="111">它通过 ROS 2 读取传感器，写代码指挥机械臂。</text>
+    <text x="22" y="138">每回合有文档和基础工具，无示范或跨回合记忆。</text>
+  </g>
+
+  <rect y="160" width="456" height="285" fill="#103637"/>
+  <text x="22" y="195" class="label" style="font-size:20px">把番茄酱瓶放进篮子</text>
+  <text x="434" y="194" text-anchor="end" class="light">图 7 案例示意</text>
+  <rect x="12" y="210" width="432" height="113" rx="8" fill="url(#grid)"/>
+  <g transform="translate(85 212)">
+    <ellipse cx="-4" cy="102" rx="46" ry="5" fill="#072426"/>
+    <use xlink:href="#grip" transform="translate(-21 1) scale(.94)"/>
+    <use xlink:href="#bottle" transform="translate(13 73) rotate(56) scale(.85)"/>
+    <path d="M13 12Q39 13 45 41L36 36M45 41L50 31" fill="none" stroke="#ffb286" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-36 67l-9-3M-31 75l-7 5" stroke="#ffb286" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <use xlink:href="#arrow" x="155" y="269"/>
+  <g transform="translate(228 269)">
+    <path d="M-49-26V-42H-33M33-42H49V-26M49 26V42H33M-33 42H-49V26" fill="none" stroke="#9fdbcf" stroke-width="2"/>
+    <g transform="rotate(69)">
+      <use xlink:href="#shape" fill="url(#points)" stroke="#b4eeda" stroke-width="1"/>
+      <rect x="-10" y="-41" width="20" height="8" rx="2" fill="url(#points)" stroke="#b4eeda"/>
+      <path d="M0-57V56" stroke="#ffb286" stroke-width="1.8" stroke-dasharray="5 3"/>
+      <path d="M-19-7H-26V10H-19M19-7H26V10H19" stroke="#ffb286" stroke-width="3" fill="none"/>
+    </g>
+  </g>
+  <use xlink:href="#arrow" x="301" y="269"/>
+  <g transform="translate(372 263)">
+    <ellipse cx="0" cy="51" rx="49" ry="5" fill="#072426"/>
+    <path d="M-49 11L-35-1H35L49 11L39 48H-39Z" stroke="#70bbae" stroke-width="2.2" fill="#1c514e"/>
+    <use xlink:href="#bottle" transform="translate(0 -2)"/>
+    <path d="M-49 12H49L39 49H-39Z" fill="#124d48" fill-opacity=".43" stroke="#85d2bf" stroke-width="2"/>
+    <path d="M-30 12L-25 48M-15 12L-12 48M0 12V48M15 12L12 48M30 12L25 48M-46 26H46M-42 38H42" fill="none" stroke="#83c7b9" stroke-width="2"/>
+    <rect x="-53" y="9" width="106" height="6" rx="3" fill="#ade2d2"/>
+    <path d="M28-29L34-23L46-38" fill="none" stroke="#92f5d1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g text-anchor="middle">
+    <text class="label" x="81" y="347">抓空碰倒瓶子</text>
+    <text class="label" x="228" y="347">重算瓶身朝向</text>
+    <text class="label" x="375" y="347">换个角度再抓</text>
+  </g>
+  <path d="M22 365H434" stroke="#40706c"/>
+  <text x="22" y="393" class="label" style="font-weight:400">它从夹爪间距和画面发现失手，写程序把深度图</text>
+  <text x="22" y="420" class="label" style="font-weight:400">转成三维点云，再按瓶子的新朝向调整抓法。</text>
+
+  <text x="22" y="485" class="head">三项仿真成功率</text>
+  <text x="434" y="484" class="small" text-anchor="end">Claude Code · Opus 5 高推理强度</text>
+  <g font-size="18" font-weight="600">
+    <text x="22" y="525">CaP-Bench<tspan dx="12" class="small" font-weight="400">7 项操作 · 700 回合</tspan></text>
+    <text x="22" y="582">LIBERO-PRO<tspan dx="12" class="small" font-weight="400">位置或指令扰动 · 800 回合</tspan></text>
+    <text x="22" y="639">RoboCasa365<tspan dx="12" class="small" font-weight="400">厨房任务 · 500 回合</tspan></text>
+  </g>
+  <text x="434" y="525" class="rate teal">99.0%</text>
+  <text x="434" y="582" class="rate teal">87.0%</text>
+  <text x="434" y="639" class="rate" style="fill:#b74020">39.4%</text>
+  <path d="M22 542H434M22 599H434M22 656H434" stroke="#e2eae7" stroke-width="10"/>
+  <path d="M22 542h407.88M22 599h358.44" stroke="#078474" stroke-width="10"/>
+  <path d="M22 656h162.328" stroke="#d4522e" stroke-width="10"/>
+  <text x="22" y="693" class="copy">厨房单项任务成功率为 <tspan font-weight="700">61.1%</tspan>。多步任务按模板</text>
+  <text x="22" y="719" class="copy">划分，基准预训练集内 <tspan font-weight="700">26.3%</tspan>，集外 <tspan font-weight="700">28.1%</tspan>。</text>
+  <rect y="743" width="456" height="75" fill="#dcf2eb"/>
+  <path d="M25 765V788M34 765V788" stroke="#00695e" stroke-width="5"/>
+  <text x="51" y="771" font-weight="600" class="copy">模型思考时仿真暂停，真机实时性仍待验证。</text>
+  <text x="51" y="799" class="small">OpenRUA v1　·　表 1、表 4、§5、附录 C</text>
+</svg>

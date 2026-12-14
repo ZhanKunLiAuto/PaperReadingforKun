@@ -10,6 +10,8 @@
 
 ## 最近更新
 
+- **2026-12-14 · OpenRUA**　抓空碰倒瓶子后，编程智能体能重测朝向，改写抓取程序。OpenRUA 在 LIBERO-PRO 仿真中成功率为 87.0%，模型思考时仿真暂停。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/openrua/) · [源码](papers/openrua/index.html)
+
 - **2026-12-11 · CausalViT**　CausalViT 把较早画面压进固定大小的状态，同时保留最近 8 帧的局部细节。对照实验中，三项视频问答均分提高 1.11 个百分点。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/causalvit/) · [源码](papers/causalvit/index.html)
 
 - **2026-12-10 · X-Harness**　冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/x-harness/) · [源码](papers/x-harness/index.html)
@@ -68,13 +70,14 @@
 
 | 论文 | 解读主线 | 阅读链接 |
 | --- | --- | --- |
+| [OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies](papers/openrua/) | 抓空碰倒瓶子后，编程智能体能重测朝向，改写抓取程序。OpenRUA 在 LIBERO-PRO 仿真中成功率为 87.0%，模型思考时仿真暂停。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/openrua/) · [源码](papers/openrua/index.html) |
 | [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](papers/causalvit/) | CausalViT 把较早画面压进固定大小的状态，同时保留最近 8 帧的局部细节。对照实验中，三项视频问答均分提高 1.11 个百分点。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/causalvit/) · [源码](papers/causalvit/index.html) |
 | [Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents](papers/x-harness/) | 冻结模型，通过试跑和回归筛选改进闭环代码，按能力调用 VLA 或三维工具，仅在失败后触发 VLM 多轮救援；核对收益、适配成本与真机证据边界。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/x-harness/) · [源码](papers/x-harness/index.html) |
 | [Learning from Failures via Privileged Self-Distillation in VLAs for Autonomous Driving](papers/critique-wheel/) | 教师看纠错提示，学生只看路况、车况和导航。WOD-E2E 离线测试中，预测路线的平均路点误差从 2.55 米降到 2.42 米。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/critique-wheel/) · [源码](papers/critique-wheel/index.html) |
 | [SplatWAM: Splatting World Action Models for Real-Time 3D Imagination](papers/splatwam/) | 跟踪抽屉里的一枚方块，理解 SplatWAM 怎样用 2,048 个三维高斯预测动作后果，核对换视角的 12 倍提速、物体恒存与推移距离的证据。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/splatwam/) · [源码](papers/splatwam/index.html) |
 | [Lyra 2.0: Explorable Generative 3D Worlds](papers/lyra-2/) | 从转身重看一扇门讲清逐帧几何检索、像素对应与自增强训练，用视频和三维重建的对照检验长程一致性。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/lyra-2/) · [源码](papers/lyra-2/index.html) |
-| [Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving](papers/agentworld/) | 从右侧两辆车理解对象状态的学习与使用，核对置换、开环与仿真闭环实验。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/agentworld/) · [源码](papers/agentworld/index.html) |
-| [Foundation4D: Towards a unified perception and reconstruction model for autonomous vehicles](papers/foundation4d/) | 用路口的一辆车说明多相机视频如何同时支持三维感知与场景重建，并用任务消融和未来帧条件解读检测收益。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/foundation4d/) · [源码](papers/foundation4d/index.html) |
+| [Learning Agent-Centric Vision-Language-Action World Models for Autonomous Driving](papers/agentworld/) | 从右侧两辆车读懂 AgentWorld 如何给交通参与者分配可引用的状态，借置换实验检验规划依赖，再看三阶段训练、仿真闭环和反事实预测的证据边界。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/agentworld/) · [源码](papers/agentworld/index.html) |
+| [Foundation4D: Towards a unified perception and reconstruction model for autonomous vehicles](papers/foundation4d/) | 用一辆横穿路口的车看懂 Foundation4D 如何共享多相机视频特征，核对联合训练对检测、几何与占用的不同影响，以及离线重建的适用范围。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/foundation4d/) · [源码](papers/foundation4d/index.html) |
 | [GR00T 2: Scaling Robot Foundation Models for Generalization, Dexterity, and Adaptation](papers/groot-2/) | 从人手放滤纸讲清世界与动作的联合预测，核对人类视频的真机收益、五条示范的筛选条件，以及纠错代理与 Turbo 的代价。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/groot-2/) · [源码](papers/groot-2/index.html) |
 | [Unbundling Multimodal Vision Encoding](papers/unbundling-multimodal-vision-encoding/) | 拆开视觉预训练、视觉专用参数与融合位置，在相同训练算力下检验四种架构，解释早层视觉分支的问答收益、首 token 延迟与高分辨率反例。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/unbundling-multimodal-vision-encoding/) · [源码](papers/unbundling-multimodal-vision-encoding/index.html) |
 | [SuperMimic: Scaling Humanoid Whole-Body Control with One Differentiable World Model](papers/supermimic/) | 解读 SuperMimic 如何以共享可微动力学、短时域解析梯度和 critic 降低人形全身控制训练成本；核对千倍 GPU 时比较、训练动作零失败、受控 PPO 对照与真机迁移边界。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/supermimic/) · [源码](papers/supermimic/index.html) |
@@ -155,7 +158,7 @@
 | [FoMoVLA: Bridging Visual Foresight and Motion Guidance for Vision-Language-Action Models](papers/fomovla/) | 从终态预见、二维点轨迹与训练时耦合三条线解读 FoMoVLA：未来特征回答去哪里，稀疏轨迹回答怎么去，FCCA 如何把两种辅助监督转成更好的 VLA 动作表征。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/fomovla/) · [源码](papers/fomovla/index.html) |
 | [EgoGenesis: Egocentric World-Action Modeling with Online Anchored Projective Memory and Action-3D RoPE](papers/egogenesis/) | 从场景记忆、动作几何与真实机器人泛化三条线解读 EgoGenesis：OAPM 如何抑制漂移，A3D-RoPE 如何把 3D 动作注入交叉注意力，以及论文证据的有效边界。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/egogenesis/) · [源码](papers/egogenesis/index.html) |
 
-当前共收录 86 篇解读与导读；完整目录由 [`papers/catalog.json`](papers/catalog.json) 自动生成。
+当前共收录 87 篇解读与导读；完整目录由 [`papers/catalog.json`](papers/catalog.json) 自动生成。
 
 ## 本地浏览
 
