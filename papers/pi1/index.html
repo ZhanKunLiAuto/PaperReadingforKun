@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="citation_title" content="π1: Action-native pre-training for long-horizon reasoning and dexterous control">
+  <meta name="citation_author" content="Physical Intelligence">
+  <meta name="citation_publication_date" content="2026-12-16">
+  <meta name="citation_pdf_url" content="https://www.pi.website/download/pi1.pdf">
+  <meta name="description" content="π1 把视觉和动作放在一起预训练，执行时既能改计划，也能换抓法。真机评测中，完成过半步骤的概率达到 50% 时，对应的专家遥操作用时从 π0.7 的 39 秒延长到 6 分 53 秒。">
+  <meta name="keywords" content="π1,Physical Intelligence,VLA,动作原生预训练,多层推理,机器人操作,长程任务">
+  <meta name="paper:read_at" content="2026-12-18">
+  <title>π1 · 机器人怎样把长任务做下去？</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/paper-brief.css">
+</head>
+<body data-page-kind="paper" data-reading-format="brief">
+  <div class="paper-brief">
+    <nav class="brief-nav" aria-label="阅读导航">
+      <a href="../../">论文阅读库</a>
+      <a href="https://www.pi.website/blog/pi1">官方博客</a>
+      <a href="https://www.pi.website/download/pi1.pdf">论文 PDF</a>
+    </nav>
+    <main>
+      <h1 class="sr-only">π1 · 机器人怎样把长任务做下去？</h1>
+      <figure id="thesis">
+        <a href="overview.svg">
+          <picture>
+            <source srcset="overview.svg" type="image/svg+xml">
+            <img src="overview.png" width="456" height="844" alt="π1 从纯语言模型出发，联合学习视觉和动作。真机上，任务层看见果酱罐还倒在台面，决定先把罐子收好再关柜门。动作层在另一场试验中把量角器滑到桌沿再抓。8 个未见环境中，按专家遥操作用时衡量，机器人有一半概率完成过半步骤的任务长度从 π0.7 的 39 秒增至 π1 的 6 分 53 秒，约为原来的 10.6 倍。另在长任务对照中，完整 π1 平均进度为 79%，关闭多层推理为 71%，改用现成 Qwen3-VL 微调为 59%。">
+          </picture>
+        </a>
+      </figure>
+      <section class="brief-highlights" aria-labelledby="highlights">
+        <h2 id="highlights">值得回看的四处原文</h2>
+        <article>
+          <h3>“完成过半”具体怎么算？</h3>
+          <p lang="en">“completing <mark>more than 50% of the steps</mark> involved in the task”</p>
+          <p>按第 4 节的定义，10 步任务至少做完 6 步才达标。作者用专家成功遥操作用时的几何平均值衡量任务长度，重复叠 100 件同款衣服只按 1 件计。</p>
+          <a href="https://www.pi.website/download/pi1.pdf#page=8">第 8 页 · 图 6、§4</a> ·
+          <a href="https://www.pi.website/download/pi1.pdf#page=9">第 9 页 · 图 7、§5.1</a>
+        </article>
+        <article>
+          <h3>机器人动手前，要先生成一段视频吗？</h3>
+          <p lang="en">“video generation is <mark>not required at inference time</mark>”</p>
+          <p>训练时，模型根据动作预测物体接下来怎么动，预测动作时却看不到未来画面。执行时，模型可以根据最新的动作推理直接输出一小段连续动作。</p>
+          <a href="https://www.pi.website/download/pi1.pdf#page=4">第 4 页 · 图 3</a> ·
+          <a href="https://www.pi.website/download/pi1.pdf#page=5">第 5 页 · §3.3</a> ·
+          <a href="https://www.pi.website/download/pi1.pdf#page=7">第 7 页 · §3.5</a>
+        </article>
+        <article>
+          <h3>20 个百分点的差距能说明什么？</h3>
+          <p lang="en">“we <mark>match the number of robot training data samples</mark> seen during training”</p>
+          <p>用同规模的 Qwen3-VL 微调时，作者保留了视频联合训练、强化学习和多层推理。完整 π1 的优势支持从预训练开始就让视觉和动作一起学，实验没有单独测出从零训练视觉编码器的贡献。</p>
+          <a href="https://www.pi.website/download/pi1.pdf#page=17">第 17 页 · §5.5</a> ·
+          <a href="https://www.pi.website/download/pi1.pdf#page=18">第 18 页 · 图 17 右侧</a>
+        </article>
+        <article>
+          <h3>为什么做菜演示能持续 27 分钟？</h3>
+          <p lang="en">“The <mark>wall-clock duration</mark> of that trial”</p>
+          <p>27 分钟是一次烤蔬菜试验的实际用时。模型在烹饪类数据上微调过，厨房和菜谱是新的。π1 和 π0.7 各试 10 次，平均任务进度分别为 77% 和 21%。仅凭进度无法算出做完整道菜的成功率。</p>
+          <a href="https://www.pi.website/download/pi1.pdf#page=11">第 11 页 · 图 9、§5.2</a> ·
+          <a href="https://www.pi.website/download/pi1.pdf#page=12">第 12 页 · 图 10</a> ·
+          <a href="https://www.pi.website/download/pi1.pdf#page=13">第 13 页 · 图 11</a>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

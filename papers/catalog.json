@@ -1,6 +1,27 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-18",
   "papers": [
+    {
+      "slug": "pi1",
+      "title": "π1: Action-native pre-training for long-horizon reasoning and dexterous control",
+      "authors": [
+        "Physical Intelligence"
+      ],
+      "publicationDate": "2026-12-16",
+      "readAt": "2026-12-18",
+      "description": "π1 把视觉和动作放在一起预训练，执行时既能改计划，也能换抓法。真机评测中，完成过半步骤的概率达到 50% 时，对应的专家遥操作用时从 π0.7 的 39 秒延长到 6 分 53 秒。",
+      "tags": [
+        "π1",
+        "Physical Intelligence",
+        "VLA",
+        "动作原生预训练",
+        "多层推理",
+        "机器人操作",
+        "长程任务"
+      ],
+      "sourceUrl": "https://www.pi.website/download/pi1.pdf",
+      "href": "papers/pi1/"
+    },
     {
       "slug": "openrua",
       "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
