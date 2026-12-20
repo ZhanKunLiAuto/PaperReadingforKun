@@ -1,6 +1,40 @@
 {
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-20",
   "papers": [
+    {
+      "slug": "td-srft",
+      "title": "Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving",
+      "authors": [
+        "Deqing Liu",
+        "Yinfeng Gao",
+        "Xueyi Liu",
+        "Yiqing Zhang",
+        "Xun Yang",
+        "Wenxin Wen",
+        "Zichong Gu",
+        "Dong Pan",
+        "Ningyu Che",
+        "Jie Ling",
+        "Qiankun Yu",
+        "Qichao Zhang",
+        "Dongbin Zhao"
+      ],
+      "publicationDate": "2026-12-15",
+      "readAt": "2026-12-20",
+      "description": "TD-SRFT 让模型模仿每次接管中的纠错动作，筛选适合强化学习的样本，多练薄弱场景。在 Bench2Drive 闭环仿真中，后两项改动让 SimLingo 首轮无违规路线成功率从 71.30% 升到 75.00%。",
+      "tags": [
+        "TD-SRFT",
+        "CODA",
+        "自动驾驶",
+        "专家接管",
+        "单阶段后训练",
+        "强化学习",
+        "SimLingo",
+        "Bench2Drive"
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/2612.17955v2",
+      "href": "papers/td-srft/"
+    },
     {
       "slug": "pi1",
       "title": "π1: Action-native pre-training for long-horizon reasoning and dexterous control",

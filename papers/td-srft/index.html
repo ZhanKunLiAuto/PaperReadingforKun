@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="citation_title" content="Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving">
+  <meta name="citation_author" content="Deqing Liu">
+  <meta name="citation_author" content="Yinfeng Gao">
+  <meta name="citation_author" content="Xueyi Liu">
+  <meta name="citation_author" content="Yiqing Zhang">
+  <meta name="citation_author" content="Xun Yang">
+  <meta name="citation_author" content="Wenxin Wen">
+  <meta name="citation_author" content="Zichong Gu">
+  <meta name="citation_author" content="Dong Pan">
+  <meta name="citation_author" content="Ningyu Che">
+  <meta name="citation_author" content="Jie Ling">
+  <meta name="citation_author" content="Qiankun Yu">
+  <meta name="citation_author" content="Qichao Zhang">
+  <meta name="citation_author" content="Dongbin Zhao">
+  <meta name="citation_publication_date" content="2026-12-15">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.17955v2">
+  <meta name="description" content="TD-SRFT 让模型模仿每次接管中的纠错动作，筛选适合强化学习的样本，多练薄弱场景。在 Bench2Drive 闭环仿真中，后两项改动让 SimLingo 首轮无违规路线成功率从 71.30% 升到 75.00%。">
+  <meta name="keywords" content="TD-SRFT,CODA,自动驾驶,专家接管,单阶段后训练,强化学习,SimLingo,Bench2Drive">
+  <meta name="paper:read_at" content="2026-12-20">
+  <title>TD-SRFT · 从专家接管中学会何时并线</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/paper-brief.css">
+</head>
+<body data-page-kind="paper" data-reading-format="brief">
+  <div class="paper-brief">
+    <nav class="brief-nav" aria-label="阅读导航">
+      <a href="../../">论文阅读库</a>
+      <a href="https://arxiv.org/pdf/2612.17955v2#page=16">并线案例原图</a>
+      <a href="https://arxiv.org/pdf/2612.17955v2">论文 PDF</a>
+    </nav>
+    <main>
+      <h1 class="sr-only">TD-SRFT · 从专家接管中学会何时并线</h1>
+      <figure id="thesis">
+        <a href="overview.svg">
+          <picture>
+            <source srcset="overview.svg" type="image/svg+xml">
+            <img src="overview.png" width="456" height="846" alt="施工封道时，SimLingo 原本直接并线撞上邻车，训练后会等邻车通过。训练数据来自规则专家在模型遇险时接管的 5 秒。模型始终学示范，8 个候选没有明显差异或全都离专家太远时跳过强化学习。每 500 步增加弱项采样。Bench2Drive 闭环仿真中，首轮联合训练的无违规路线成功率为 71.30%，只筛选强化学习样本为 74.07%，只增加弱项采样为 73.61%，两项都用为 75.00%。无专家辅助评测，训练前为 68.52%，四轮后为 77.78%。">
+          </picture>
+        </a>
+      </figure>
+      <section class="brief-highlights" aria-labelledby="highlights">
+        <h2 id="highlights">值得回看的四处原文</h2>
+        <article>
+          <h3>八种走法差不多时，为什么不比高低？</h3>
+          <p lang="en">“group-relative normalization may <mark>amplify small reward fluctuations</mark>”</p>
+          <p>当分数挤在一起时，除以很小的组内标准差，会把评分噪声放大。作者把筛选样本和多练弱项合称 CODA，单用前一项就让首轮成功率提高了 2.77 个百分点。</p>
+          <a href="https://arxiv.org/pdf/2612.17955v2#page=5">第 5 页 · 式 9–12</a> ·
+          <a href="https://arxiv.org/pdf/2612.17955v2#page=7">第 7 页 · 表 3，SR 列</a>
+        </article>
+        <article>
+          <h3>比先模仿、再强化省多少算力？</h3>
+          <p lang="en">“improves DS by <mark>0.96</mark> while reducing computation by <mark>26.14 GPU hours (15.1%)</mark>”</p>
+          <p>用同一批首轮数据和 8 张 H20，单阶段后训练比最佳两阶段方案少用 15.1% 的 GPU 小时，驾驶得分从 88.98 升到 89.94。这个分数同时考虑路线完成度和违规扣分。</p>
+          <a href="https://arxiv.org/pdf/2612.17955v2#page=7">第 7 页 · 图 4a–c、§4.4</a>
+        </article>
+        <article>
+          <h3>评测结果会影响下一轮练什么吗？</h3>
+          <p lang="en">“Bench2Drive is used to <mark>diagnose which scenario types are currently weak</mark>”</p>
+          <p>每轮先看 Bench2Drive 上哪类场景得分低，再去独立的训练路线采集同类失败。另一个长路线基准 Longest6 v2 提供了额外证据，SimLingo 的路线完成率从 65% 升至 76%。</p>
+          <a href="https://arxiv.org/pdf/2612.17955v2#page=10">第 10 页 · 补充材料 §1.1</a> ·
+          <a href="https://arxiv.org/pdf/2612.17955v2#page=6">第 6 页 · 表 2，SimLingo 两行的 RC 列</a>
+        </article>
+        <article>
+          <h3>蓝车如果提前并线，邻车会减速让它吗？</h3>
+          <p lang="en">“<mark>without modeling their reactions</mark> to alternative ego actions”</p>
+          <p>训练时只模拟自车接下来 2 秒的运动，周车沿记录好的轨迹回放。因此，候选评分可能误判抢行或让行的后果。最终评测在闭环仿真中进行，真实道路上的安全收益仍待验证。</p>
+          <a href="https://arxiv.org/pdf/2612.17955v2#page=12">第 12 页 · 补充材料 §2.1</a> ·
+          <a href="https://arxiv.org/pdf/2612.17955v2#page=7">第 7 页 · §5</a>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
