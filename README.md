@@ -10,6 +10,8 @@
 
 ## 最近更新
 
+- **2026-12-25 · 世界模型与驾驶风险预判**　世界模型把预测特征交给视觉语言模型后，Nexar 上 9 组搭配的危险类 F1 都提高了。Cosmos-2B 搭配 Qwen3-2B 的配对评测中，误报净减少 1,356 次，漏报净增加 195 次。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/world-models-driving-risk/) · [源码](papers/world-models-driving-risk/index.html)
+
 - **2026-12-24 · RT-Glance**　RT-Glance 根据上一步的规划路线选择要更新的画面区域，每步跳过文字推理。H100 开环测试中，Alpamayo 1.5 的单步耗时从 FlashDrive 的 174 毫秒降至 82 毫秒，99% 的规划在 100 毫秒内完成。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/rt-glance/) · [源码](papers/rt-glance/index.html)
 
 - **2026-12-20 · TD-SRFT**　TD-SRFT 让模型模仿每次接管中的纠错动作，筛选适合强化学习的样本，多练薄弱场景。在 Bench2Drive 闭环仿真中，后两项改动让 SimLingo 首轮无违规路线成功率从 71.30% 升到 75.00%。 [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/td-srft/) · [源码](papers/td-srft/index.html)
@@ -76,6 +78,7 @@
 
 | 论文 | 解读主线 | 阅读链接 |
 | --- | --- | --- |
+| [Do World Models Help Vision–Language Models Anticipate Driving Risks?](papers/world-models-driving-risk/) | 世界模型把预测特征交给视觉语言模型后，Nexar 上 9 组搭配的危险类 F1 都提高了。Cosmos-2B 搭配 Qwen3-2B 的配对评测中，误报净减少 1,356 次，漏报净增加 195 次。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/world-models-driving-risk/) · [源码](papers/world-models-driving-risk/index.html) |
 | [RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs](papers/rt-glance/) | RT-Glance 根据上一步的规划路线选择要更新的画面区域，每步跳过文字推理。H100 开环测试中，Alpamayo 1.5 的单步耗时从 FlashDrive 的 174 毫秒降至 82 毫秒，99% 的规划在 100 毫秒内完成。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/rt-glance/) · [源码](papers/rt-glance/index.html) |
 | [Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving](papers/td-srft/) | TD-SRFT 让模型模仿每次接管中的纠错动作，筛选适合强化学习的样本，多练薄弱场景。在 Bench2Drive 闭环仿真中，后两项改动让 SimLingo 首轮无违规路线成功率从 71.30% 升到 75.00%。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/td-srft/) · [源码](papers/td-srft/index.html) |
 | [π1: Action-native pre-training for long-horizon reasoning and dexterous control](papers/pi1/) | π1 把视觉和动作放在一起预训练，执行时既能改计划，也能换抓法。真机评测中，完成过半步骤的概率达到 50% 时，对应的专家遥操作用时从 π0.7 的 39 秒延长到 6 分 53 秒。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/pi1/) · [源码](papers/pi1/index.html) |
@@ -167,7 +170,7 @@
 | [FoMoVLA: Bridging Visual Foresight and Motion Guidance for Vision-Language-Action Models](papers/fomovla/) | 从终态预见、二维点轨迹与训练时耦合三条线解读 FoMoVLA：未来特征回答去哪里，稀疏轨迹回答怎么去，FCCA 如何把两种辅助监督转成更好的 VLA 动作表征。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/fomovla/) · [源码](papers/fomovla/index.html) |
 | [EgoGenesis: Egocentric World-Action Modeling with Online Anchored Projective Memory and Action-3D RoPE](papers/egogenesis/) | 从场景记忆、动作几何与真实机器人泛化三条线解读 EgoGenesis：OAPM 如何抑制漂移，A3D-RoPE 如何把 3D 动作注入交叉注意力，以及论文证据的有效边界。 | [Sites](https://paper-reading-for-kun.kunzhan.chatgpt.site/papers/egogenesis/) · [源码](papers/egogenesis/index.html) |
 
-当前共收录 90 篇解读与导读。完整目录由 [`papers/catalog.json`](papers/catalog.json) 自动生成。
+当前共收录 91 篇解读与导读。完整目录由 [`papers/catalog.json`](papers/catalog.json) 自动生成。
 
 ## 本地浏览
 

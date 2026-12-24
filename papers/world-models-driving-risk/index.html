@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="citation_title" content="Do World Models Help Vision–Language Models Anticipate Driving Risks?">
+  <meta name="citation_author" content="Han Qi">
+  <meta name="citation_author" content="Wenhao Ding">
+  <meta name="citation_author" content="Shuhong Zheng">
+  <meta name="citation_author" content="Chaowei Xiao">
+  <meta name="citation_author" content="Xinshuo Weng">
+  <meta name="citation_author" content="Boris Ivanovic">
+  <meta name="citation_author" content="Marco Pavone">
+  <meta name="citation_author" content="Heng Yang">
+  <meta name="citation_author" content="Sushant Veer">
+  <meta name="citation_publication_date" content="2026-12-21">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.34715v1">
+  <meta name="description" content="世界模型把预测特征交给视觉语言模型后，Nexar 上 9 组搭配的危险类 F1 都提高了。Cosmos-2B 搭配 Qwen3-2B 的配对评测中，误报净减少 1,356 次，漏报净增加 195 次。">
+  <meta name="keywords" content="自动驾驶,风险预判,世界模型,视觉语言模型,Cosmos,Vista,V-JEPA2,Qwen3-VL,Nexar">
+  <meta name="paper:read_at" content="2026-12-25">
+  <title>世界模型能帮车预判风险吗？ · 误报与漏报的取舍</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/paper-brief.css">
+</head>
+<body data-page-kind="paper" data-reading-format="brief">
+  <div class="paper-brief">
+    <nav class="brief-nav" aria-label="阅读导航">
+      <a href="../../">论文阅读库</a>
+      <a href="https://han20192019.github.io/world-models-driving-risk/">作者项目页</a>
+      <a href="https://arxiv.org/pdf/2612.34715v1">论文 PDF</a>
+    </nav>
+    <main>
+      <h1 class="sr-only">世界模型能帮车预判风险吗？</h1>
+      <figure id="thesis">
+        <a href="overview.svg">
+          <picture>
+            <source srcset="overview.svg" type="image/svg+xml">
+            <img src="overview.png" width="456" height="822" alt="Nexar 离线评测只给事发前 1.5 秒以前的画面，碰撞和险些碰撞都算危险。世界模型把预测特征交给视觉语言模型后，9 组危险类 F1 都提高了 5.2 至 24.3 个百分点。只有搭配 Qwen3-2B 的 3 组召回率下降。在 25,967 段视频上，Qwen3-2B 单用、另加 Cosmos-2B 的历史编码、另加其预测特征的 F1 分别为 69.10%、69.44%、79.80%。相对单用 Qwen3-2B，加入预测特征后精确率从 54.60% 升至 73.90%，召回率从 94.20% 降至 86.70%。另一次 25,949 段视频的配对评测中，误报净减少 1,356 次，漏报净增加 195 次。">
+          </picture>
+        </a>
+      </figure>
+      <section class="brief-highlights" aria-labelledby="highlights">
+        <h2 id="highlights">值得回看的四处原文</h2>
+        <article>
+          <h3>每多漏报一次，少了多少次误报？</h3>
+          <p lang="en">“Fusion therefore removes <mark>1,356 false alarms</mark> but misses <mark>195 more unsafe cases</mark>.”</p>
+          <p>按这轮样本和论文的判定阈值换算，每多漏掉一段险情，平均少误报约 7 次（1,356 ÷ 195）。若一次漏报的代价高于 7 次误报，这组模型即使 F1 更高，总损失也会更大。</p>
+          <a href="https://arxiv.org/pdf/2612.34715v1#page=15">第 15 页 · 附录 C.2，按安全标签统计</a> ·
+          <a href="https://arxiv.org/pdf/2612.34715v1#page=12">第 12 页 · 附录 A.3，阈值</a>
+        </article>
+        <article>
+          <h3>一定要把未来画面生成出来吗？</h3>
+          <p lang="en">Cosmos-2B + Qwen3-2B · F1<br>Decoded RGB <mark>80.58%</mark><br>Latent tokens <mark>79.80%</mark></p>
+          <p>让模型按各自的输入方式训练和测试，直接把预测特征拼到问题后面，F1 只比先生成画面低 0.78 个百分点。若用特征训练，到测试时才换成画面，F1 就跌到 18.18%。</p>
+          <a href="https://arxiv.org/pdf/2612.34715v1#page=6">第 6 页 · 表 3，联合微调各行</a> ·
+          <a href="https://arxiv.org/pdf/2612.34715v1#page=19">第 19 页 · 表 11，历史编码对照</a>
+        </article>
+        <article>
+          <h3>换一批行车录像，还能获益吗？</h3>
+          <p lang="en">Waymo (balanced subset) · F1<br>Qwen3-2B <mark>0.581</mark><br>Cosmos-2B + Qwen3-2B <mark>0.732</mark><br>V-JEPA2 + Qwen3-2B <mark>0.167</mark></p>
+          <p>都搭配 Qwen3-2B，且不在新数据上微调，只有 Cosmos-2B 在三套数据上都提高了 F1。它在安全和危险片段各占一半的 Waymo 子集上提高了 15.1 个百分点，在 DADA-2000 和 DoTA 上分别只提高了 1.7 和 0.6 个百分点。</p>
+          <a href="https://arxiv.org/pdf/2612.34715v1#page=5">第 5 页 · 表 2，三个数据集的 F1 列</a>
+        </article>
+        <article>
+          <h3>能分清差点撞上和真的撞上吗？</h3>
+          <p lang="en">V-JEPA2 + Qwen3-2B · Score (%)<br>Near-miss F1 <mark>77.27</mark> · Collision F1 <mark>13.33</mark></p>
+          <p>主实验把这两类都算作危险。另训模型区分正常、险些碰撞和碰撞后，表现最好的一组总体准确率有 95.57%，单看碰撞类，F1 只有 13.33%。</p>
+          <a href="https://arxiv.org/pdf/2612.34715v1#page=8">第 8 页 · 图 6，三分类结果</a> ·
+          <a href="https://arxiv.org/pdf/2612.34715v1#page=5">第 5 页 · 表 1，九组主实验</a>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="456" height="822" viewBox="0 0 456 822" role="img" aria-labelledby="title desc">
+  <title id="title">世界模型帮车预判风险，九组 F1 都提高，三组却漏报更多</title>
+  <desc id="desc">两种模型只能看事发前 1.5 秒以前的画面。Qwen3-2B 加上 Cosmos-2B 的历史编码，危险类 F1 从 69.10% 变为 69.44%，换成预测特征后达到 79.80%。在另一轮配对评测中，相比单用 Qwen3-2B，误报净减少 1,356 次，漏报净增加 195 次。仅搭配 Qwen3-2B 的三组召回率下降。</desc>
+  <defs>
+    <style>
+      text { font: 18px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #142f3c }
+      .small { font-size: 16px }
+      .body { font-size: 17px }
+      .title { font-size: 28px; font-weight: 700 }
+      .head { font-size: 21px; font-weight: 700 }
+      .b { font-weight: 650 }
+      .number { font: 600 18px "Helvetica Neue",Arial,sans-serif; font-variant-numeric: tabular-nums }
+      .large { font: 700 39px "Helvetica Neue",Arial,sans-serif }
+      .right { text-anchor: end }
+      .mid { text-anchor: middle }
+      .white { fill: #fff }
+      .ice { fill: #d4e5ec }
+      .mint { fill: #7bf1c9 }
+      .amber { fill: #ffc275 }
+      .green { fill: #006954 }
+      .red { fill: #a03818 }
+      .muted { fill: #43606b }
+    </style>
+    <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0V9" stroke="#b0cde2" opacity=".1" stroke-width="2"/>
+    </pattern>
+    <g id="car">
+      <rect x="-27" y="-12" width="54" height="28" rx="8" fill="#071929" opacity=".55"/>
+      <path d="M-22-13Q-28-12-28-6V6Q-28 12-22 13H16Q28 13 28 6V-6Q28-13 16-13Z" fill="currentColor"/>
+      <path d="M7-9L15-11Q19 0 15 11L7 9Q10 0 7-9ZM-16-10L-10-8V8L-16 10Q-19 0-16-10Z" fill="#173546"/>
+      <path d="M-14-11H11L5-9H-8ZM-14 11H11L5 9H-8Z" fill="#416071"/>
+      <path d="M-26-9V-4M-26 9V4" stroke="#ff623d" stroke-width="3" stroke-linecap="round"/>
+      <path d="M25-9L26-4M25 9L26 4" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M9-11L7-15M9 11L7 15" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="ghost">
+      <rect x="-27" y="-13" width="54" height="26" rx="7" fill="currentColor" fill-opacity=".15" stroke="currentColor" stroke-dasharray="5 3" stroke-width="2"/>
+      <path d="M9-10L15-11Q18 0 15 11L9 10ZM-16-9L-11-7V7L-16 9Z" fill="currentColor" opacity=".58"/>
+    </g>
+  </defs>
+  <rect width="456" height="822" fill="#fff"/>
+  <rect width="456" height="321" fill="#102e40"/>
+  <text x="22" y="38" class="head white">世界模型能帮车预判风险吗？</text>
+  <text x="22" y="80" class="title mint">9 组 F1 都提高，<tspan class="amber">3 组漏报更多</tspan></text>
+
+  <!-- A hypothetical cut-in, with the unobserved portion shown in outline. -->
+  <g class="mid">
+    <text x="84" y="118" class="small ice">已观察的车流</text>
+    <text x="216" y="118" class="small white b">观察截止</text>
+    <text x="355" y="118" class="small amber">可能的变道轨迹</text>
+  </g>
+  <rect y="131" width="456" height="95" fill="#284657"/>
+  <rect x="216" y="131" width="240" height="95" fill="#203c4d"/>
+  <rect x="216" y="131" width="240" height="95" fill="url(#hatch)"/>
+  <path d="M0 134H456M0 223H456" stroke="#7997a7" stroke-width="2"/>
+  <path d="M0 178H456" stroke="#c3d6df" stroke-width="2" stroke-dasharray="18 14" opacity=".64"/>
+  <path d="M0 156H166" stroke="#ffb05a" stroke-width="3"/>
+  <path d="M0 201H87" stroke="#75eaca" stroke-width="3"/>
+  <path d="M188 156C272 156 283 200 373 200" fill="none" stroke="#ffc275" stroke-width="3" stroke-dasharray="7 5"/>
+  <path d="M110 201H289" stroke="#87f1d1" stroke-width="3" stroke-dasharray="7 5"/>
+  <use href="#car" x="164" y="156" color="#ffb35c"/>
+  <use href="#car" x="85" y="201" color="#8ff4d7"/>
+  <use href="#ghost" transform="translate(380 199) rotate(4)" color="#ffc275"/>
+  <use href="#ghost" x="293" y="201" color="#87f1d1"/>
+  <path d="M216 126V230" stroke="#fff" stroke-width="2"/>
+  <path d="M209 126H223L216 134ZM209 231H223L216 223Z" fill="#fff"/>
+  <text x="22" y="252" class="body white">录像在事发前 1.5 秒截断。以变道为例，世界模型</text>
+  <text x="22" y="278" class="body white">推演邻车会怎么走，把<tspan class="mint b">预测特征</tspan>交给视觉语言模型，</text>
+  <text x="22" y="304" class="body white">让它结合原画面判断是否有危险（碰撞或险些碰撞）。</text>
+
+  <text x="22" y="357" class="head">再看一遍历史，还是预测下一步？</text>
+  <text x="22" y="385" class="small muted">Nexar 离线验证 · 25,967 段视频 · Cosmos-2B</text>
+  <text x="22" y="419" class="small muted b">Qwen3-2B 输入</text>
+  <g class="right">
+    <text x="249" y="419" class="small muted b">精确率</text>
+    <text x="341" y="419" class="small muted b">召回率</text>
+    <text x="433" y="419" class="small muted b">危险类 F1</text>
+  </g>
+  <path d="M22 430H434M22 469H434" stroke="#dce5e8"/>
+  <rect x="12" y="506" width="432" height="41" rx="5" fill="#e4f5f0"/>
+  <g class="body">
+    <text x="22" y="456">只看历史画面</text>
+    <text x="22" y="495">另加历史编码</text>
+    <text x="22" y="533" class="green b">另加预测特征</text>
+  </g>
+  <g class="right">
+    <text x="249" y="456" class="number">54.60%</text>
+    <text x="341" y="456" class="number">94.20%</text>
+    <text x="433" y="456" class="number">69.10%</text>
+    <text x="249" y="495" class="number">54.79%</text>
+    <text x="341" y="495" class="number">94.77%</text>
+    <text x="433" y="495" class="number">69.44%</text>
+    <text x="249" y="533" class="number green">73.90%</text>
+    <text x="341" y="533" class="number red">86.70%</text>
+    <text x="433" y="533" class="number green">79.80%</text>
+  </g>
+  <text x="22" y="574" class="body">报警中真有危险的比例上升，但更多险情没报出来。</text>
+  <text x="22" y="612" class="head">加入预测特征后，哪些判断变了？</text>
+  <text x="22" y="639" class="small muted">另一次配对评测 · 25,949 段 · 对照单用 Qwen3-2B</text>
+  <g class="mid">
+    <text x="122" y="685" class="large green">1,356</text>
+    <text x="334" y="685" class="large red">195</text>
+    <path d="M228 657V711" stroke="#c7d5da"/>
+    <text x="122" y="712" class="green b">净减少的误报数</text>
+    <text x="334" y="712" class="red b">净增加的漏报数</text>
+  </g>
+  <path d="M0 732H456V822H0Z" fill="#edf3f6"/>
+  <text x="22" y="759" class="body">3 种世界模型分别搭配 3 种视觉语言模型，</text>
+  <text x="22" y="785" class="body b">危险类 F1 提高了 5.2 至 24.3 个百分点。</text>
+  <text x="22" y="809" class="body">仅 Qwen3-2B 的 3 组召回率下降，其余 6 组上升。</text>
+</svg>
