@@ -1,6 +1,32 @@
 {
-  "updatedAt": "2026-12-20",
+  "updatedAt": "2026-12-24",
   "papers": [
+    {
+      "slug": "rt-glance",
+      "title": "RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs",
+      "authors": [
+        "Bimal Thapa Magar",
+        "Dawei Chen",
+        "Yingcong Li",
+        "Qingzhao Zhang",
+        "Liangkai Liu"
+      ],
+      "publicationDate": "2026-12-21",
+      "readAt": "2026-12-24",
+      "description": "RT-Glance 根据上一步的规划路线选择要更新的画面区域，每步跳过文字推理。H100 开环测试中，Alpamayo 1.5 的单步耗时从 FlashDrive 的 174 毫秒降至 82 毫秒，99% 的规划在 100 毫秒内完成。",
+      "tags": [
+        "RT-Glance",
+        "自动驾驶",
+        "驾驶 VLA",
+        "Alpamayo",
+        "FlashDrive",
+        "推理加速",
+        "KV 缓存",
+        "AlpaSim"
+      ],
+      "sourceUrl": "https://arxiv.org/pdf/2612.35707v1",
+      "href": "papers/rt-glance/"
+    },
     {
       "slug": "td-srft",
       "title": "Learning from Expert Takeovers: Adaptive Single-Stage Post-Training for Closed-Loop Autonomous Driving",

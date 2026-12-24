@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="456" height="808" viewBox="0 0 456 808" role="img" aria-labelledby="title description">
+  <title id="title">RT-Glance 用上一步的路线决定这一步看哪里</title>
+  <desc id="description">Alpamayo 1.5 右转示例中，前广角、前长焦、左侧、右侧分别刷新 60、168、0、53 格。低速时全部更新。跳过文字推理，动作头只运行一次。在 H100 开环测试中，单步耗时从 FlashDrive 的 174 毫秒降至 82 毫秒，99% 在 100 毫秒内完成。Jetson AGX Thor 上小模型仍需 373 毫秒。</desc>
+  <defs>
+    <style>
+      text { font: 17px "PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif; fill: #142f40 }
+      .title { font-size: 28px; font-weight: 700 }
+      .head { font-size: 22px; font-weight: 700 }
+      .bold { font-weight: 650 }
+      .small { font-size: 15.5px }
+      .center { text-anchor: middle }
+      .end { text-anchor: end }
+      .muted { fill: #465f70 }
+      .white { fill: #fff }
+      .mint { fill: #65f0ca }
+      .teal { fill: #006f60 }
+      .rust { fill: #96380d }
+      .num { font-family: "Helvetica Neue",Arial,sans-serif; font-size: 19px; font-weight: 700 }
+    </style>
+    <pattern id="grid" width="5" height="5" patternUnits="userSpaceOnUse">
+      <path d="M0 5V0H5" stroke="#fff" stroke-width="1.3" fill="none"/>
+    </pattern>
+    <pattern id="cross" width="7" height="13" patternUnits="userSpaceOnUse">
+      <rect width="4" height="13" fill="#91a9b5"/>
+    </pattern>
+    <g id="tiles"><rect width="90" height="50" fill="#d3dfe5"/></g>
+    <g id="lines"><rect width="90" height="50" fill="url(#grid)"/></g>
+    <g id="car">
+      <rect x="-10" y="-18" width="20" height="38" rx="6" fill="#0c1e2b" opacity=".65"/>
+      <rect x="-9" y="-19" width="18" height="37" rx="5" fill="#f8ffff"/>
+      <path d="M-8-9 Q0-13 8-9 L6-3H-6ZM-6 7H6L8 12Q0 15-8 12Z" fill="#1b4156"/>
+      <path d="M-8-5L-6 0V5L-8 9ZM8-5L6 0V5L8 9Z" fill="#467284"/>
+      <rect x="-8" y="14" width="5" height="2.5" rx="1" fill="#ef6438"/>
+      <rect x="3" y="14" width="5" height="2.5" rx="1" fill="#ef6438"/>
+      <path d="M-11-5h3M8-5h3" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <clipPath id="map"><rect x="244" width="212" height="154"/></clipPath>
+  </defs>
+
+  <rect width="456" height="808" fill="#fff"/>
+  <rect width="456" height="154" fill="#102c3e"/>
+  <g clip-path="url(#map)">
+    <path d="M274 0V13Q274 28 258 28H244V94H258Q274 94 274 111V154H344V111Q344 94 361 94H456V28H361Q344 28 344 13V0Z" fill="#294759"/>
+    <path d="M274 0V13Q274 28 258 28H244M244 94H258Q274 94 274 111V154M344 154V111Q344 94 361 94H456M456 28H361Q344 28 344 13V0" stroke="#527889" stroke-width="2" fill="none"/>
+    <path d="M308 0V22M308 99V154M244 61H270M353 61H456" stroke="#d4b074" stroke-width="2" stroke-dasharray="10 6"/>
+    <path d="M279 0V12M339 0V12M279 111V154M339 111V154M361 33H456M361 89H456" stroke="#adc0c9" stroke-width="1.5"/>
+    <rect x="280" y="14" width="59" height="12" fill="url(#cross)" opacity=".7"/>
+    <rect x="280" y="96" width="59" height="12" fill="url(#cross)" opacity=".7"/>
+    <rect x="0" y="0" width="56" height="12" transform="translate(365 33) rotate(90)" fill="url(#cross)" opacity=".7"/>
+    <path d="M324 124V112Q324 76 363 76H456" stroke="#0cb597" stroke-width="26" opacity=".35" fill="none"/>
+    <path d="M311 124V112Q311 63 363 63H456M337 124V112Q337 89 363 89H456" stroke="#78ffdc" stroke-width="1.4" fill="none"/>
+    <path d="M324 114Q324 76 363 76H432" fill="none" stroke="#65f0ca" stroke-width="3.2" stroke-dasharray="7 4"/>
+    <path d="M442 76L425 68L429 76L425 84Z" fill="#65f0ca"/>
+    <use href="#car" transform="translate(324 128)"/>
+    <use href="#car" transform="translate(397 46) rotate(-90) scale(.88)" opacity=".55"/>
+    <path d="M246 0V154" stroke="#102c3e" stroke-width="10"/>
+  </g>
+  <text x="22" y="36" class="mint bold">RT-Glance　驾驶 VLA</text>
+  <text x="20" y="82" class="white title">上一步的路线</text>
+  <text x="20" y="121" class="white title">决定这一步看哪里</text>
+
+  <text x="20" y="193" class="head">这次右转，只更新了 <tspan class="teal">281 / 720 格</tspan></text>
+  <text x="20" y="225">把车预计要经过的区域投影到四路相机画面上。</text>
+  <text x="20" y="251">投影覆盖的格数决定更新名额。评分器挑出最可能</text>
+  <text x="20" y="277">影响路线的格子，系统再额外更新最旧的一批。</text>
+  <!-- 图 12c 的四张 18 × 10 网格。每个格子对应一个视觉 token。 -->
+  <g fill="#00836f">
+    <g transform="translate(20 298)">
+      <use href="#tiles"/>
+      <path d="M15 10H60V30H75V40H15Z"/>
+      <use href="#lines"/>
+    </g>
+    <g transform="translate(129 298)">
+      <use href="#tiles"/>
+      <path d="M15 0H75V10H90V50H0V10H15Z"/>
+      <use href="#lines"/>
+    </g>
+    <g transform="translate(238 298)">
+      <use href="#tiles"/>
+      <use href="#lines"/>
+    </g>
+    <g transform="translate(347 298)">
+      <use href="#tiles"/>
+      <path d="M60 15H90V25H60V30H45V35H40V40H30V30H15V50H0V20H60Z"/>
+      <use href="#lines"/>
+    </g>
+  </g>
+  <g class="center">
+    <text x="65" y="372" class="small bold">前广角 60</text>
+    <text x="174" y="372" class="small bold">前长焦 168</text>
+    <text x="283" y="372" class="small bold">左侧 0</text>
+    <text x="392" y="372" class="small bold">右侧 53</text>
+  </g>
+  <rect x="20" y="391" width="13" height="13" fill="#00836f"/>
+  <text x="40" y="403" class="small muted">本步更新</text>
+  <rect x="129" y="391" width="13" height="13" fill="#d3dfe5"/>
+  <text x="149" y="403" class="small muted">沿用旧特征</text>
+  <text x="437" y="403" class="small end muted">原文图 12c</text>
+  <rect y="422" width="456" height="50" fill="#e1f6f0"/>
+  <text x="20" y="453" class="teal bold">低速时路线变短，低于 3 m/s 就更新全部 720 格。</text>
+
+  <text x="20" y="511" class="head">每步都跳过文字推理，直接规划</text>
+  <text x="20" y="541">生成轨迹的动作头也从运行 4 次减到 1 次。</text>
+  <text x="20" y="572" class="small muted">Alpamayo 1.5　·　单张 H100　·　100 段开环回放</text>
+  <path d="M20 587H436" stroke="#d3dfe5"/>
+  <text x="20" y="611" class="small muted">单步耗时</text>
+  <text x="239" y="611" class="small center rust bold">10 Hz 时限 100 ms</text>
+  <text x="436" y="611" class="small end muted">按时完成</text>
+  <text x="20" y="645" class="bold">FlashDrive</text>
+  <rect x="123" y="624" width="201.84" height="28" rx="3" fill="#496276"/>
+  <text x="315" y="644" class="white bold end">174 ms</text>
+  <text x="436" y="645" class="num end">0%</text>
+  <text x="20" y="688" class="teal bold">RT-Glance</text>
+  <rect x="123" y="667" width="95.12" height="28" rx="3" fill="#007564"/>
+  <text x="208" y="687" class="white bold end">82 ms</text>
+  <text x="436" y="688" class="num teal end">99%</text>
+  <path d="M239 616V700" stroke="#ec793c" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <text x="20" y="726" class="small muted">6.4 秒轨迹平均误差从 1.51 米变为 1.47 米，差异不显著。</text>
+  <rect y="745" width="456" height="63" fill="#fff0e0"/>
+  <text x="20" y="771" class="rust bold">车载 Jetson AGX Thor 仍超时</text>
+  <text x="20" y="795" class="rust">更小的 Alpamayo 2 Edge 加速后每步仍需 373 ms。</text>
+</svg>

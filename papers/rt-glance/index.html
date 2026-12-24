@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="citation_title" content="RT-Glance: Context-Aware Adaptive Reasoning for Driving VLAs">
+  <meta name="citation_author" content="Bimal Thapa Magar">
+  <meta name="citation_author" content="Dawei Chen">
+  <meta name="citation_author" content="Yingcong Li">
+  <meta name="citation_author" content="Qingzhao Zhang">
+  <meta name="citation_author" content="Liangkai Liu">
+  <meta name="citation_publication_date" content="2026-12-21">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.35707v1">
+  <meta name="description" content="RT-Glance 根据上一步的规划路线选择要更新的画面区域，每步跳过文字推理。H100 开环测试中，Alpamayo 1.5 的单步耗时从 FlashDrive 的 174 毫秒降至 82 毫秒，99% 的规划在 100 毫秒内完成。">
+  <meta name="keywords" content="RT-Glance,自动驾驶,驾驶 VLA,Alpamayo,FlashDrive,推理加速,KV 缓存,AlpaSim">
+  <meta name="paper:read_at" content="2026-12-24">
+  <title>RT-Glance · 上一步的路线决定这一步看哪里</title>
+  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/paper-brief.css">
+</head>
+<body data-page-kind="paper" data-reading-format="brief">
+  <div class="paper-brief">
+    <nav class="brief-nav" aria-label="阅读导航">
+      <a href="../../">论文阅读库</a>
+      <a href="https://arxiv.org/pdf/2612.35707v1#page=10">右转案例原图</a>
+      <a href="https://arxiv.org/pdf/2612.35707v1">论文 PDF</a>
+    </nav>
+    <main>
+      <h1 class="sr-only">RT-Glance · 上一步的路线决定这一步看哪里</h1>
+      <figure id="thesis">
+        <a href="overview.svg">
+          <picture>
+            <source srcset="overview.svg" type="image/svg+xml">
+            <img src="overview.png" width="456" height="808" alt="RT-Glance 将上一步的行车区域投影到相机画面，按覆盖格数选出最可能影响路线的格子，再更新最旧的一批。右转示例中前广角更新 60 格，前长焦 168 格，左侧 0 格，右侧 53 格，共 281 格，其余沿用旧特征。车速低于 3 米每秒时更新全部 720 格。Alpamayo 1.5 每步跳过文字推理，动作头从 4 次计算减到 1 次。单张 H100 回放 100 段行车记录，相比 FlashDrive，单步耗时从 174 降至 82 毫秒，100 毫秒内完成的比例从 0% 升至 99%，6.4 秒轨迹平均误差从 1.51 米变为 1.47 米，差异不显著。车载 Jetson AGX Thor 上的 Alpamayo 2 Edge 加速后仍需 373 毫秒。">
+          </picture>
+        </a>
+      </figure>
+      <section class="brief-highlights" aria-labelledby="highlights">
+        <h2 id="highlights">值得回看的四处原文</h2>
+        <article>
+          <h3>上一步要是规划错了，会一直看错方向吗？</h3>
+          <p lang="en">“<mark>the plan decides what is refreshed</mark>, and what is refreshed shapes the next plan.”</p>
+          <p>如果误判要直行，侧面的新变化可能一直进不了模型。为打破这个循环，常规行驶时系统每步从四路画面里额外更新最旧的 36 格，保证每格在 2 秒内至少更新一次。</p>
+          <a href="https://arxiv.org/pdf/2612.35707v1#page=7">第 7 页 · §4.4、算法 2</a>
+        </article>
+        <article>
+          <h3>省时最多的是少看几路相机吗？</h3>
+          <p lang="en">“<mark>Skipping the reasoning saves the most time</mark>”</p>
+          <p>图 13 从耗时 299 毫秒的基础流程逐项测试。跳过文字推理先省了 173 毫秒，再选相机和画面区域合计省了 25 毫秒。图 10 的对手 FlashDrive 已用推测解码和量化加速，起点是 174 毫秒。</p>
+          <a href="https://arxiv.org/pdf/2612.35707v1#page=10">第 10 页 · 图 13，耗时列</a> ·
+          <a href="https://arxiv.org/pdf/2612.35707v1#page=9">第 9 页 · 图 10、基线设置</a>
+        </article>
+        <article>
+          <h3>什么时候省掉文字推理会影响驾驶决策？</h3>
+          <p lang="en">“without it the plan runs <mark>0.9 m further</mark>.”</p>
+          <p>在行车记录显示车辆即将减速的片段里，单独跳过文字推理会让 Alpamayo-R1 规划的路线多走 0.9 米。这个差值来自预测轨迹，不能当作实车制动距离的变化。</p>
+          <a href="https://arxiv.org/pdf/2612.35707v1#page=4">第 4 页 · §3.2，减速片段</a>
+        </article>
+        <article>
+          <h3>让车跟着自己的计划开，结果怎样？</h3>
+          <p lang="en">“<mark>Collision and off-road rates increase slightly</mark>”</p>
+          <p>在 AlpaSim 的 50 个闭环仿真场景里，H100 上的 Alpamayo 1.5 从 FlashDrive 换成 RT-Glance 后，碰撞率从 16% 升至 20%，驶离道路率从 8% 升至 12%。开环轨迹误差接近，还不足以说明驾驶同样安全。</p>
+          <a href="https://arxiv.org/pdf/2612.35707v1#page=11">第 11 页 · §6.5</a> ·
+          <a href="https://arxiv.org/pdf/2612.35707v1#page=12">第 12 页 · 图 16，Coll. 和 Off</a>
+        </article>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
